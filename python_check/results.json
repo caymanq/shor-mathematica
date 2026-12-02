@@ -1,0 +1,361 @@
+{
+ "checks": {
+  "all gates unitary (random angles)": true,
+  "HZH==X": true,
+  "HXH==Z": true,
+  "Rz(pi)==-iZ": true,
+  "Rx(pi)==-iX": true,
+  "Ry(pi)==-iY": true,
+  "SS==Z": true,
+  "TT==S": true,
+  "P==e^{i phi/2}Rz": true,
+  "U3(t,-pi/2,pi/2)==Rx": true,
+  "U3(t,0,0)==Ry": true,
+  "CNOT": true,
+  "SWAP": true,
+  "Bell": true,
+  "X on qubit1 of 3 -> |100>": "True",
+  "|QFT u - Fourier[u]| (Fourier = sqrt(M) ifft)": 1.1326349526464111e-15,
+  "|QFT^dag u - InverseFourier[u]|": 1.056171682913856e-15,
+  "|gate-level QFT - QFT matrix| m=4": 2.222006751886933e-15,
+  "QFT unitary m=1..6": true,
+  "prod controlled-U^(2^j) == modexp perm": "True",
+  "modexp perm is permutation": true,
+  "Matrix vs Fast engine, N=15 a=7": 6.106226635438361e-16,
+  "Matrix (gate-level modexp) vs Fast, N=15": 6.106226635438361e-16,
+  "Matrix vs Fast, N=21 a=2": 6.106226635438361e-16,
+  "N=15 a=7 peaks (x: P)": {
+   "0": 0.25,
+   "64": 0.25,
+   "128": 0.25,
+   "192": 0.25
+  },
+  "Convergents(3/8) like Mathematica": [
+   "0",
+   "1/2",
+   "1/3",
+   "3/8"
+  ]
+ },
+ "N15": {
+  "shor": {
+   "N": 15,
+   "factors": [
+    3,
+    5
+   ],
+   "method": "lucky gcd",
+   "tries": [
+    {
+     "try": 1,
+     "a": 3,
+     "result": "lucky gcd 3"
+    }
+   ]
+  },
+  "table": [
+   {
+    "a": 2,
+    "r": 4,
+    "usable": true,
+    "sampled": 0.5055,
+    "exact": 0.5
+   },
+   {
+    "a": 4,
+    "r": 2,
+    "usable": true,
+    "sampled": 0.493,
+    "exact": 0.5
+   },
+   {
+    "a": 7,
+    "r": 4,
+    "usable": true,
+    "sampled": 0.506,
+    "exact": 0.5
+   },
+   {
+    "a": 8,
+    "r": 4,
+    "usable": true,
+    "sampled": 0.492,
+    "exact": 0.5
+   },
+   {
+    "a": 11,
+    "r": 2,
+    "usable": true,
+    "sampled": 0.5185,
+    "exact": 0.5
+   },
+   {
+    "a": 13,
+    "r": 4,
+    "usable": true,
+    "sampled": 0.515,
+    "exact": 0.5
+   },
+   {
+    "a": 14,
+    "r": 2,
+    "usable": false,
+    "sampled": 0.0,
+    "exact": 0.0
+   }
+  ]
+ },
+ "N21": {
+  "shor": {
+   "N": 21,
+   "factors": [
+    3,
+    7
+   ],
+   "method": "lucky gcd",
+   "tries": [
+    {
+     "try": 1,
+     "a": 12,
+     "result": "lucky gcd 3"
+    }
+   ]
+  },
+  "table": [
+   {
+    "a": 2,
+    "r": 6,
+    "usable": true,
+    "sampled": 0.345,
+    "exact": 0.3308
+   },
+   {
+    "a": 4,
+    "r": 3,
+    "usable": false,
+    "sampled": 0.0,
+    "exact": 0.0
+   },
+   {
+    "a": 5,
+    "r": 6,
+    "usable": false,
+    "sampled": 0.0,
+    "exact": 0.0
+   },
+   {
+    "a": 8,
+    "r": 2,
+    "usable": true,
+    "sampled": 0.495,
+    "exact": 0.5
+   },
+   {
+    "a": 10,
+    "r": 6,
+    "usable": true,
+    "sampled": 0.321,
+    "exact": 0.3308
+   },
+   {
+    "a": 11,
+    "r": 6,
+    "usable": true,
+    "sampled": 0.331,
+    "exact": 0.3308
+   },
+   {
+    "a": 13,
+    "r": 2,
+    "usable": true,
+    "sampled": 0.503,
+    "exact": 0.5
+   },
+   {
+    "a": 16,
+    "r": 3,
+    "usable": false,
+    "sampled": 0.0,
+    "exact": 0.0
+   },
+   {
+    "a": 17,
+    "r": 6,
+    "usable": false,
+    "sampled": 0.0,
+    "exact": 0.0
+   },
+   {
+    "a": 19,
+    "r": 6,
+    "usable": true,
+    "sampled": 0.328,
+    "exact": 0.3308
+   },
+   {
+    "a": 20,
+    "r": 2,
+    "usable": false,
+    "sampled": 0.0,
+    "exact": 0.0
+   }
+  ]
+ },
+ "N30": {
+  "shor": {
+   "N": 30,
+   "factors": [
+    2,
+    15
+   ],
+   "method": "classical preprocessing: N even"
+  },
+  "complete": [
+   2,
+   3,
+   5
+  ],
+  "forced_a7": {
+   "r": 4,
+   "qubits": 15,
+   "sampled": 0.4905,
+   "exact": 0.5,
+   "factors_from_r4": [
+    "OK",
+    [
+     6,
+     10
+    ]
+   ],
+   "peaks": {
+    "0": 0.25,
+    "256": 0.25,
+    "512": 0.25,
+    "768": 0.25
+   }
+  },
+  "forced_table": [
+   {
+    "a": 7,
+    "r": 4,
+    "res": [
+     "OK",
+     [
+      6,
+      10
+     ]
+    ]
+   },
+   {
+    "a": 11,
+    "r": 2,
+    "res": [
+     "OK",
+     [
+      6,
+      10
+     ]
+    ]
+   },
+   {
+    "a": 13,
+    "r": 4,
+    "res": [
+     "OK",
+     [
+      6,
+      10
+     ]
+    ]
+   },
+   {
+    "a": 17,
+    "r": 4,
+    "res": [
+     "OK",
+     [
+      6,
+      10
+     ]
+    ]
+   },
+   {
+    "a": 19,
+    "r": 2,
+    "res": [
+     "OK",
+     [
+      6,
+      10
+     ]
+    ]
+   },
+   {
+    "a": 23,
+    "r": 4,
+    "res": [
+     "OK",
+     [
+      6,
+      10
+     ]
+    ]
+   },
+   {
+    "a": 29,
+    "r": 2,
+    "res": [
+     "Fail",
+     "a^(r/2) = -1 mod N"
+    ]
+   }
+  ]
+ },
+ "N35": {
+  "shor": {
+   "N": 35,
+   "factors": [
+    5,
+    7
+   ],
+   "method": "quantum order finding",
+   "qubits": 18,
+   "tries": [
+    {
+     "try": 1,
+     "a": 34,
+     "x": 0,
+     "x/M": "0",
+     "r": null,
+     "result": "no period from this x"
+    },
+    {
+     "try": 2,
+     "a": 8,
+     "x": 3072,
+     "x/M": "3/4",
+     "r": 4,
+     "result": [
+      5,
+      7
+     ]
+    }
+   ]
+  }
+ },
+ "driver_stats_N15": {
+  "lucky_gcd_frac": 0.7,
+  "mean_quantum_runs": 0.73,
+  "max_quantum_runs": 5
+ },
+ "driver_stats_N21": {
+  "lucky_gcd_frac": 0.77,
+  "mean_quantum_runs": 1.075,
+  "max_quantum_runs": 9
+ },
+ "driver_stats_N35": {
+  "lucky_gcd_frac": 0.535,
+  "mean_quantum_runs": 1.445,
+  "max_quantum_runs": 7
+ }
+}

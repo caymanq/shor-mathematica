@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Mathematica / Wolfram
+*.nb.bak
+*.wl.bak
+*.wls.bak
+*.mx
+.WolframEngine/
+.Wolfram/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*~

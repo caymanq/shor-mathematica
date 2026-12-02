@@ -1,0 +1,8 @@
+{"N": 15, "a": 7, "r": 4, "qubits": 12, "engine": "Fast", "sim_s": 0.001, "state_MB": 0.0625, "peak_rss_MB": 53.2, "baseline_rss_MB": 52.5, "trial_div_us": 0.072, "exact_success": 0.5}
+{"N": 21, "a": 2, "r": 6, "qubits": 15, "engine": "Fast", "sim_s": 0.004, "state_MB": 0.5, "peak_rss_MB": 54.0, "baseline_rss_MB": 52.8, "trial_div_us": 0.065, "exact_success": 0.3308}
+{"N": 35, "a": 2, "r": 12, "qubits": 18, "engine": "Fast", "sim_s": 0.026, "state_MB": 4.0, "peak_rss_MB": 62.1, "baseline_rss_MB": 53.3, "trial_div_us": 0.097, "exact_success": 0.3307}
+{"N": 77, "a": 2, "r": 30, "qubits": 21, "engine": "Fast", "sim_s": 0.161, "state_MB": 32.0, "peak_rss_MB": 118.0, "baseline_rss_MB": 53.0, "trial_div_us": 0.199, "exact_success": 0.2647}
+{"N": 143, "a": 2, "r": 60, "qubits": 24, "engine": "Fast", "sim_s": 1.281, "state_MB": 256.0, "peak_rss_MB": 568.8, "baseline_rss_MB": 51.4, "trial_div_us": 0.245, "exact_success": 0.2647}
+{"N": 15, "a": 7, "r": 4, "qubits": 12, "engine": "Matrix", "sim_s": 0.187, "state_MB": 0.0625, "peak_rss_MB": 57.5, "baseline_rss_MB": 53.2, "trial_div_us": 0.072, "exact_success": 0.5}
+{"N": 21, "a": 2, "r": 6, "qubits": 15, "engine": "Matrix", "sim_s": 0.548, "state_MB": 0.5, "peak_rss_MB": 148.4, "baseline_rss_MB": 50.5, "trial_div_us": 0.081, "exact_success": 0.3308}
+{"N": 35, "a": 2, "r": 12, "qubits": 18, "engine": "Matrix", "sim_s": 3.359, "state_MB": 4.0, "peak_rss_MB": 1139.6, "baseline_rss_MB": 51.1, "trial_div_us": 0.102, "exact_success": 0.3307}

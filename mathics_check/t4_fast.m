@@ -1,0 +1,10 @@
+Get["/workspace/shor-nb/mathics_check/shor_linear_for_mathics.m"];
+tim[label_,expr_]:=Module[{t,v},{t,v}=AbsoluteTiming[expr];Print[label," -> ",v,"   (",Round[t,0.01]," s)"]];
+SeedRandom[1];
+tim["QuantumPeriodFindingFast[7,15,20] default cap",QuantumPeriodFindingFast[7,15,20,False]];
+tim["QuantumPeriodFindingFast[2,21,20] default cap",QuantumPeriodFindingFast[2,21,20,False]];
+tim["QuantumPeriodFindingFast[2,35,20] default cap",QuantumPeriodFindingFast[2,35,20,False]];
+Do[SeedRandom[s];tim[Row[{"ShorAlgorithm[15] seed ",s}],ShorAlgorithm[15,10,20,False]],{s,1,3}];
+Do[SeedRandom[s];tim[Row[{"ShorAlgorithm[21] seed ",s}],ShorAlgorithm[21,10,20,False]],{s,1,3}];
+Do[SeedRandom[s];tim[Row[{"ShorAlgorithm[35] seed ",s}],ShorAlgorithm[35,10,20,False]],{s,1,3}];
+tim["ShorFactorComplete[{60,30,27,105,1}]",Table[{k,ShorFactorComplete[k]},{k,{60,30,27,105,1}}]];

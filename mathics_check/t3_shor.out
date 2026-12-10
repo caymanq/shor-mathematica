@@ -1,0 +1,19 @@
+RandomChoice::lrwl: l_List has to be a list of items or a rule of the form weights -> choices.
+Warning: 12 qubits exceeds $ShorMaxQubits = 10, using 6 counting qubits (lower success per shot).
+$IterationLimit::itlim: Iteration limit of 4096 exceeded.
+Warning: 14 qubits exceeds $ShorMaxQubits = 10, using 5 counting qubits (lower success per shot).
+$IterationLimit::itlim: Iteration limit of 4096 exceeded.
+$IterationLimit::itlim: Iteration limit of 4096 exceeded.
+verbose run:
+================================
+SHOR'S ALGORITHM
+Number to factor: 15
+================================
+----------------------------
+Attempt: 1
+Selected base: 12
+GCD(a,N): 3
+Classical factor found!
+15 = 3 * 5
+{3, 5}
+$IterationLimit::itlim: Iteration limit of 4096 exceeded.

@@ -1,0 +1,636 @@
+{
+ "gate_checks": {
+  "N=15,a=7": {
+   "m": 8,
+   "n": 4,
+   "modexp_is_correct_permutation": true,
+   "state_after_modexp_ok": true,
+   "max_abs_diff_full_vs_fast": 5.090762970176129e-29,
+   "prob_sum": 1.0
+  },
+  "N=15,a=2": {
+   "m": 8,
+   "n": 4,
+   "modexp_is_correct_permutation": true,
+   "state_after_modexp_ok": true,
+   "max_abs_diff_full_vs_fast": 5.090762970176129e-29,
+   "prob_sum": 1.0
+  },
+  "N=21,a=2": {
+   "m": 9,
+   "n": 5,
+   "modexp_is_correct_permutation": true,
+   "state_after_modexp_ok": true,
+   "max_abs_diff_full_vs_fast": 4.829470157119431e-15,
+   "prob_sum": 0.9999999999999983
+  },
+  "N=35,a=2": {
+   "m": 11,
+   "n": 6,
+   "modexp_is_correct_permutation": true,
+   "state_after_modexp_ok": true,
+   "max_abs_diff_full_vs_fast": 9.978129433818594e-15,
+   "prob_sum": 0.9999999999999973
+  },
+  "QFTGate == Mathematica Fourier (ifft*sqrtQ)": true,
+  "InverseQFTGate == Mathematica InverseFourier (fft/sqrtQ)": true,
+  "QFTGate unitary": true,
+  "N=15,a=7 peaks (k:P>0.01)": {
+   "0": 0.25,
+   "64": 0.25,
+   "128": 0.25,
+   "192": 0.25
+  }
+ },
+ "period_finding": [
+  {
+   "N": 15,
+   "a": 2,
+   "m": 8,
+   "n": 4,
+   "qubits": 12,
+   "true_r": 4,
+   "r_recovered_mode": 4,
+   "period_success": "20/20",
+   "FactorsFromPeriod": [
+    3,
+    5
+   ]
+  },
+  {
+   "N": 21,
+   "a": 2,
+   "m": 9,
+   "n": 5,
+   "qubits": 14,
+   "true_r": 6,
+   "r_recovered_mode": 6,
+   "period_success": "20/20",
+   "FactorsFromPeriod": [
+    3,
+    7
+   ]
+  },
+  {
+   "N": 35,
+   "a": 2,
+   "m": 11,
+   "n": 6,
+   "qubits": 17,
+   "true_r": 12,
+   "r_recovered_mode": 12,
+   "period_success": "20/20",
+   "FactorsFromPeriod": [
+    5,
+    7
+   ]
+  },
+  {
+   "N": 33,
+   "a": 2,
+   "m": 11,
+   "n": 6,
+   "qubits": 17,
+   "true_r": 10,
+   "r_recovered_mode": 10,
+   "period_success": "20/20",
+   "FactorsFromPeriod": null
+  },
+  {
+   "N": 33,
+   "a": 5,
+   "m": 11,
+   "n": 6,
+   "qubits": 17,
+   "true_r": 10,
+   "r_recovered_mode": 10,
+   "period_success": "20/20",
+   "FactorsFromPeriod": [
+    3,
+    11
+   ]
+  },
+  {
+   "N": 39,
+   "a": 2,
+   "m": 11,
+   "n": 6,
+   "qubits": 17,
+   "true_r": 12,
+   "r_recovered_mode": 12,
+   "period_success": "20/20",
+   "FactorsFromPeriod": [
+    3,
+    13
+   ]
+  },
+  {
+   "N": 51,
+   "a": 2,
+   "m": 12,
+   "n": 6,
+   "qubits": 18,
+   "true_r": 8,
+   "r_recovered_mode": 8,
+   "period_success": "20/20",
+   "FactorsFromPeriod": [
+    3,
+    17
+   ]
+  },
+  {
+   "N": 55,
+   "a": 2,
+   "m": 12,
+   "n": 6,
+   "qubits": 18,
+   "true_r": 20,
+   "r_recovered_mode": 20,
+   "period_success": "20/20",
+   "FactorsFromPeriod": [
+    5,
+    11
+   ]
+  },
+  {
+   "N": 77,
+   "a": 2,
+   "m": 13,
+   "n": 7,
+   "qubits": 20,
+   "true_r": 30,
+   "r_recovered_mode": 30,
+   "period_success": "20/20",
+   "FactorsFromPeriod": [
+    7,
+    11
+   ]
+  },
+  {
+   "N": 91,
+   "a": 2,
+   "m": 14,
+   "n": 7,
+   "qubits": 21,
+   "true_r": 12,
+   "r_recovered_mode": 12,
+   "period_success": "20/20",
+   "FactorsFromPeriod": [
+    7,
+    13
+   ]
+  },
+  {
+   "N": 143,
+   "a": 2,
+   "m": 15,
+   "n": 8,
+   "qubits": 23,
+   "true_r": 60,
+   "r_recovered_mode": 60,
+   "period_success": "20/20",
+   "FactorsFromPeriod": [
+    11,
+    13
+   ]
+  },
+  {
+   "N": 221,
+   "a": 2,
+   "m": 16,
+   "n": 8,
+   "qubits": 24,
+   "true_r": 24,
+   "r_recovered_mode": 24,
+   "period_success": "20/20",
+   "FactorsFromPeriod": [
+    13,
+    17
+   ]
+  },
+  {
+   "N": 255,
+   "a": 2,
+   "m": 16,
+   "n": 8,
+   "qubits": 24,
+   "true_r": 8,
+   "r_recovered_mode": 8,
+   "period_success": "20/20",
+   "FactorsFromPeriod": [
+    15,
+    17
+   ]
+  },
+  {
+   "N": 391,
+   "a": 2,
+   "m": 15,
+   "n": 9,
+   "qubits": 24,
+   "true_r": 88,
+   "r_recovered_mode": 88,
+   "period_success": "20/20",
+   "FactorsFromPeriod": [
+    17,
+    23
+   ]
+  },
+  {
+   "N": 1001,
+   "a": 2,
+   "m": 14,
+   "n": 10,
+   "qubits": 24,
+   "true_r": 60,
+   "r_recovered_mode": 60,
+   "period_success": "20/20",
+   "FactorsFromPeriod": [
+    13,
+    77
+   ]
+  },
+  {
+   "N": 4087,
+   "a": 2,
+   "m": 12,
+   "n": 12,
+   "qubits": 24,
+   "true_r": 660,
+   "r_recovered_mode": 660,
+   "period_success": "20/20",
+   "FactorsFromPeriod": [
+    61,
+    67
+   ]
+  }
+ ],
+ "shor_full": [
+  {
+   "N": 15,
+   "ShorAlgorithm_example": "[3, 5]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "quantum": 4,
+    "gcd": 6
+   },
+   "ShorFactorComplete": "[3, 5]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 21,
+   "ShorAlgorithm_example": "[3, 7]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "gcd": 4,
+    "quantum": 6
+   },
+   "ShorFactorComplete": "[3, 7]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 35,
+   "ShorAlgorithm_example": "[5, 7]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "gcd": 9,
+    "quantum": 1
+   },
+   "ShorFactorComplete": "[5, 7]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 33,
+   "ShorAlgorithm_example": "[3, 11]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "quantum": 6,
+    "gcd": 4
+   },
+   "ShorFactorComplete": "[3, 11]",
+   "complete_ok": true,
+   "secs": 0.01
+  },
+  {
+   "N": 39,
+   "ShorAlgorithm_example": "[3, 13]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "gcd": 6,
+    "quantum": 4
+   },
+   "ShorFactorComplete": "[3, 13]",
+   "complete_ok": true,
+   "secs": 0.01
+  },
+  {
+   "N": 51,
+   "ShorAlgorithm_example": "[3, 17]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "quantum": 5,
+    "gcd": 5
+   },
+   "ShorFactorComplete": "[3, 17]",
+   "complete_ok": true,
+   "secs": 0.01
+  },
+  {
+   "N": 55,
+   "ShorAlgorithm_example": "[5, 11]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "quantum": 6,
+    "gcd": 4
+   },
+   "ShorFactorComplete": "[5, 11]",
+   "complete_ok": true,
+   "secs": 0.02
+  },
+  {
+   "N": 77,
+   "ShorAlgorithm_example": "[7, 11]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "gcd": 3,
+    "quantum": 7
+   },
+   "ShorFactorComplete": "[7, 11]",
+   "complete_ok": true,
+   "secs": 0.11
+  },
+  {
+   "N": 91,
+   "ShorAlgorithm_example": "[7, 13]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "quantum": 8,
+    "gcd": 2
+   },
+   "ShorFactorComplete": "[7, 13]",
+   "complete_ok": true,
+   "secs": 0.09
+  },
+  {
+   "N": 105,
+   "ShorAlgorithm_example": "[7, 15]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "gcd": 7,
+    "quantum": 3
+   },
+   "ShorFactorComplete": "[3, 5, 7]",
+   "complete_ok": true,
+   "secs": 0.04
+  },
+  {
+   "N": 143,
+   "ShorAlgorithm_example": "[11, 13]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "quantum": 7,
+    "gcd": 3
+   },
+   "ShorFactorComplete": "[11, 13]",
+   "complete_ok": true,
+   "secs": 0.4
+  },
+  {
+   "N": 221,
+   "ShorAlgorithm_example": "[13, 17]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "quantum": 9,
+    "gcd": 1
+   },
+   "ShorFactorComplete": "[13, 17]",
+   "complete_ok": true,
+   "secs": 0.6
+  },
+  {
+   "N": 255,
+   "ShorAlgorithm_example": "[3, 85]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "gcd": 8,
+    "quantum": 2
+   },
+   "ShorFactorComplete": "[3, 5, 17]",
+   "complete_ok": true,
+   "secs": 0.09
+  },
+  {
+   "N": 391,
+   "ShorAlgorithm_example": "[17, 23]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "quantum": 8,
+    "gcd": 2
+   },
+   "ShorFactorComplete": "[17, 23]",
+   "complete_ok": true,
+   "secs": 0.77
+  },
+  {
+   "N": 1001,
+   "ShorAlgorithm_example": "[7, 143]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "quantum": 9,
+    "gcd": 1
+   },
+   "ShorFactorComplete": "[7, 11, 13]",
+   "complete_ok": true,
+   "secs": 0.21
+  },
+  {
+   "N": 4087,
+   "ShorAlgorithm_example": "[61, 67]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "quantum": 9,
+    "gcd": 1
+   },
+   "ShorFactorComplete": "[61, 67]",
+   "complete_ok": true,
+   "secs": 6.3
+  },
+  {
+   "N": 4,
+   "ShorAlgorithm_example": "[2, 2]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "classical": 10
+   },
+   "ShorFactorComplete": "[2, 2]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 6,
+   "ShorAlgorithm_example": "[2, 3]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "classical": 10
+   },
+   "ShorFactorComplete": "[2, 3]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 30,
+   "ShorAlgorithm_example": "[2, 15]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "classical": 10
+   },
+   "ShorFactorComplete": "[2, 3, 5]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 60,
+   "ShorAlgorithm_example": "[2, 30]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "classical": 10
+   },
+   "ShorFactorComplete": "[2, 2, 3, 5]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 2,
+   "ShorAlgorithm_example": "[2]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "classical": 10
+   },
+   "ShorFactorComplete": "[2]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 3,
+   "ShorAlgorithm_example": "[3]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "classical": 10
+   },
+   "ShorFactorComplete": "[3]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 7,
+   "ShorAlgorithm_example": "[7]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "classical": 10
+   },
+   "ShorFactorComplete": "[7]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 97,
+   "ShorAlgorithm_example": "[97]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "classical": 10
+   },
+   "ShorFactorComplete": "[97]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 9,
+   "ShorAlgorithm_example": "[3, 3]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "classical": 10
+   },
+   "ShorFactorComplete": "[3, 3]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 25,
+   "ShorAlgorithm_example": "[5, 5]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "classical": 10
+   },
+   "ShorFactorComplete": "[5, 5]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 27,
+   "ShorAlgorithm_example": "[3, 9]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "classical": 10
+   },
+   "ShorFactorComplete": "[3, 3, 3]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 49,
+   "ShorAlgorithm_example": "[7, 7]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "classical": 10
+   },
+   "ShorFactorComplete": "[7, 7]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 121,
+   "ShorAlgorithm_example": "[11, 11]",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {
+    "classical": 10
+   },
+   "ShorFactorComplete": "[11, 11]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 1,
+   "ShorAlgorithm_example": "INVALID",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {},
+   "ShorFactorComplete": "[]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": 0,
+   "ShorAlgorithm_example": "INVALID",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {},
+   "ShorFactorComplete": "[]",
+   "complete_ok": true,
+   "secs": 0.0
+  },
+  {
+   "N": -15,
+   "ShorAlgorithm_example": "INVALID",
+   "ShorAlgorithm_pass": "10/10",
+   "final_path_counts": {},
+   "ShorFactorComplete": "[]",
+   "complete_ok": true,
+   "secs": 0.0
+  }
+ ],
+ "non_integer": {
+  "2.5": "INVALID",
+  "'15'": "INVALID"
+ }
+}

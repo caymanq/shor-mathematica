@@ -1,0 +1,15 @@
+RandomChoice::lrwl: l_List has to be a list of items or a rule of the form weights -> choices.
+PeriodCandidates[192,8,15] = {4}; RecoverPeriod[192,8,7,15] = 4; RecoverPeriod[128,8,7,15] = $Failed; RecoverPeriod[0,8,7,15] = $Failed
+RecoverPeriodMultiple[{128,64},8,7,15] = 4
+ReducePeriod[7,15,8] = 4; ReducePeriod[2,21,12] = 6
+EuclideanGCD[63,105] = 21; EuclideanGCDIterative[63,105] = 21
+FactorsFromPeriod: (7,15,4) -> {3, 5}; (2,21,6) -> {3, 7}; (2,35,12) -> {5, 7}; (14,15,2) -> $Failed; (2,15,3) -> $Failed
+ClassicalPreprocessing: {{2, {2}}, {3, {3}}, {4, {2, 2}}, {6, {2, 3}}, {9, {3, 3}}, {25, {5, 5}}, {27, {3, 9}}, {49, {7, 7}}, {97, {97}}, {121, {11, 11}}, {15, $Failed}, {21, $Failed}, {1, $Failed}}
+Invalid input.
+Invalid input.
+Invalid input.
+edge cases ShorAlgorithm: {{1, $Failed}, {0, $Failed}, {-15, $Failed}, {2, {2}}, {7, {7}}, {97, {97}}, {9, {3, 3}}, {25, {5, 5}}, {27, {3, 9}}, {49, {7, 7}}, {30, {2, 15}}}
+Invalid input: enter an integer N > 1.
+Invalid input: enter an integer N > 1.
+Invalid input: enter an integer N > 1.
+non-integer: {$Failed, $Failed, $Failed}

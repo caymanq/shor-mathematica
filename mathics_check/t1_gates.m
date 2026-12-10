@@ -1,0 +1,10 @@
+Get["/workspace/shor-nb/mathics_check/shor_linear_for_mathics.m"];
+Print["cell0 Bell test: ", Simplify[ControlledQubitGate[XGate[],1,2,2].SingleQubitGate[HGate[],1,2].ZeroRegister[2]]];
+Print["UnitaryGateQ H, CNOT: ", {UnitaryGateQ[HGate[]], UnitaryGateQ[CNOTGate[]]}];
+Print["SingleQubitGate X on qubit 1 of 3: |000> -> position ", Position[SingleQubitGate[XGate[],1,3].ZeroRegister[3],1], " (expect 5 = |100>)"];
+Print["RegisterSizes[15] = ", RegisterSizes[15], "  RegisterSizes[21] = ", RegisterSizes[21]];
+Print["U_7 mod 15 images of y=0..15: ", Table[Position[Normal[ModularMultiplicationGate[7,15,4]].IntegerKet[y,4],1][[1,1]]-1,{y,0,15}]];
+Print["ModularMultiplicationGate[5,15,4] (gcd>1): ", ModularMultiplicationGate[5,15,4]];
+g7 = Normal[ModularExponentiationGate[7,15,2,4]];
+direct7 = Flatten[Table[x*16 + If[y<15, Mod[PowerMod[7,x,15] y,15], y], {x,0,3},{y,0,15}]];
+Print["ModularExponentiationGate[7,15,m=2,n=4] dims: ", Dimensions[g7], "; equals direct permutation |x>|y> -> |x>|7^x y mod 15>: ", g7 === Table[If[i-1==direct7[[j]],1,0],{i,64},{j,64}]];

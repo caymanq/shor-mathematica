@@ -1,0 +1,10 @@
+RandomChoice::lrwl: l_List has to be a list of items or a rule of the form weights -> choices.
+$IterationLimit::itlim: Iteration limit of 4096 exceeded.
+$IterationLimit::itlim: Iteration limit of 4096 exceeded.
+$IterationLimit::itlim: Iteration limit of 4096 exceeded.
+$IterationLimit::itlim: Iteration limit of 4096 exceeded.
+ShorAlgorithm[21] seed 1 -> {3, 7}   (0. s)
+$IterationLimit::itlim: Iteration limit of 4096 exceeded.
+ShorAlgorithm[35] seed 1 -> {5, 7}   (0. s)
+$IterationLimit::itlim: Iteration limit of 4096 exceeded.
+$IterationLimit::itlim: Iteration limit of 4096 exceeded.

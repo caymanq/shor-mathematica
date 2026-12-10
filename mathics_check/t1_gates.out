@@ -1,0 +1,8 @@
+RandomChoice::lrwl: l_List has to be a list of items or a rule of the form weights -> choices.
+cell0 Bell test: {Sqrt[2] / 2, 0, 0, Sqrt[2] / 2}
+UnitaryGateQ H, CNOT: {True, True}
+SingleQubitGate X on qubit 1 of 3: |000> -> position {{5}} (expect 5 = |100>)
+RegisterSizes[15] = {8, 4}  RegisterSizes[21] = {9, 5}
+U_7 mod 15 images of y=0..15: {0, 7, 14, 6, 13, 5, 12, 4, 11, 3, 10, 2, 9, 1, 8, 15}
+ModularMultiplicationGate[5,15,4] (gcd>1): $Failed
+ModularExponentiationGate[7,15,m=2,n=4] dims: {64, 64}; equals direct permutation |x>|y> -> |x>|7^x y mod 15>: True

@@ -1,0 +1,776 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.1' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+RowBox[{RowBox[{"(*", RowBox[{"defined", " ", "quantum", " ", "states"}], "*)"}], "\[IndentingNewLine]", "Ket0", "=", RowBox[{"{", RowBox[{"1", ",", "0"}], "}"}], ";", "\n", "Ket1", "=", RowBox[{"{", RowBox[{"0", ",", "1"}], "}"}], ";", "\[IndentingNewLine]", "\n", "KetPlus", "=", RowBox[{"(", RowBox[{"Ket0", "+", "Ket1"}], ")"}], "/", "Sqrt", RowBox[{"[", "2", "]"}], ";", "\n", "KetMinus", "=", RowBox[{"(", RowBox[{"Ket0", "-", "Ket1"}], ")"}], "/", "Sqrt", RowBox[{"[", "2", "]"}], ";", "\[IndentingNewLine]", "\n", "Qubit", RowBox[{"[", RowBox[{"alpha_", ",", "beta_"}], "]"}], ":=", "Normalize", RowBox[{"[", RowBox[{"{", RowBox[{"alpha", ",", "beta"}], "}"}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"basic", " ", "quantum", " ", "gates:"}], "*)"}], "\n", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Pauli", " ", "matricies"}], "*)"}], "\[IndentingNewLine]", "IGate", RowBox[{"[", "]"}], ":=", "IdentityMatrix", RowBox[{"[", "2", "]"}], ";", "\[IndentingNewLine]", "\n", "XGate", RowBox[{"[", "]"}], ":=", RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"0", ",", "1"}], "}"}], ",", RowBox[{"{", RowBox[{"1", ",", "0"}], "}"}]}], "}"}], ";", "\[IndentingNewLine]", "\n", "YGate", RowBox[{"[", "]"}], ":=", RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"0", ",", "-", "I"}], "}"}], ",", RowBox[{"{", RowBox[{"I", ",", "0"}], "}"}]}], "}"}], ";", "\[IndentingNewLine]", "\n", "ZGate", RowBox[{"[", "]"}], ":=", RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"1", ",", "0"}], "}"}], ",", RowBox[{"{", RowBox[{"0", ",", "-", "1"}], "}"}]}], "}"}], ";", "\n", "\[IndentingNewLine]", RowBox[{"(*", "Hadamard", "*)"}], "\[IndentingNewLine]", "HGate", RowBox[{"[", "]"}], ":=", "1", "/", "Sqrt", RowBox[{"[", "2", "]"}], " ", RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"1", ",", "1"}], "}"}], ",", RowBox[{"{", RowBox[{"1", ",", "-", "1"}], "}"}]}], "}"}], ";", "\n", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Phase", " ", "gates", " ", "(necessary", " ", "for", " ", "QFT)"}], "*)"}], "\[IndentingNewLine]", "PhaseGate", RowBox[{"[", "theta_", "]"}], ":=", RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"1", ",", "0"}], "}"}], ",", RowBox[{"{", RowBox[{"0", ",", "Exp", RowBox[{"[", RowBox[{"I", " ", "theta"}], "]"}]}], "}"}]}], "}"}], ";", "\[IndentingNewLine]", "\n", "SGate", RowBox[{"[", "]"}], ":=", "PhaseGate", RowBox[{"[", RowBox[{"Pi", "/", "2"}], "]"}], ";", "\[IndentingNewLine]", "\n", "TGate", RowBox[{"[", "]"}], ":=", "PhaseGate", RowBox[{"[", RowBox[{"Pi", "/", "4"}], "]"}], ";", "\[IndentingNewLine]", "\n", "RkGate", RowBox[{"[", "k_", "]"}], ":=", "PhaseGate", RowBox[{"[", RowBox[{"2", " ", "Pi", "/", "2", "^", "k"}], "]"}], ";", "\n", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Rotation", " ", "gates", " ", "(good", " ", "for", " ", "general", " ", "quantum", " ", "computation)"}], "*)"}], "\[IndentingNewLine]", "RXGate", RowBox[{"[", "theta_", "]"}], ":=", "MatrixExp", RowBox[{"[", RowBox[{"-", "I", " ", "theta", " ", "XGate", RowBox[{"[", "]"}], "/", "2"}], "]"}], ";", "\[IndentingNewLine]", "\n", "RYGate", RowBox[{"[", "theta_", "]"}], ":=", "MatrixExp", RowBox[{"[", RowBox[{"-", "I", " ", "theta", " ", "YGate", RowBox[{"[", "]"}], "/", "2"}], "]"}], ";", "\[IndentingNewLine]", "\n", "RZGate", RowBox[{"[", "theta_", "]"}], ":=", "MatrixExp", RowBox[{"[", RowBox[{"-", "I", " ", "theta", " ", "ZGate", RowBox[{"[", "]"}], "/", "2"}], "]"}], ";", "\n", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Multi", " ", "qubit", " ", "gates"}], "*)"}], "\[IndentingNewLine]", "CNOTGate", RowBox[{"[", "]"}], ":=", RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"1", ",", "0", ",", "0", ",", "0"}], "}"}], ",", RowBox[{"{", RowBox[{"0", ",", "1", ",", "0", ",", "0"}], "}"}], ",", RowBox[{"{", RowBox[{"0", ",", "0", ",", "0", ",", "1"}], "}"}], ",", RowBox[{"{", RowBox[{"0", ",", "0", ",", "1", ",", "0"}], "}"}]}], "}"}], ";", "\n", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"general", " ", "control", " ", "gate", " ", "(QFT)"}], "*)"}], "\[IndentingNewLine]", "P0", "=", "Outer", RowBox[{"[", RowBox[{"Times", ",", "Ket0", ",", "Conjugate", RowBox[{"[", "Ket0", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "\n", "P1", "=", "Outer", RowBox[{"[", RowBox[{"Times", ",", "Ket1", ",", "Conjugate", RowBox[{"[", "Ket1", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "\n", "ControlledGate", RowBox[{"[", "U_", "]"}], ":=", "KroneckerProduct", RowBox[{"[", RowBox[{"P0", ",", "IdentityMatrix", RowBox[{"[", RowBox[{"Length", RowBox[{"[", "U", "]"}]}], "]"}]}], "]"}], "+", "KroneckerProduct", RowBox[{"[", RowBox[{"P1", ",", "U"}], "]"}], ";", "\n", "\[IndentingNewLine]", RowBox[{"(*", "SWAP", "*)"}], "\[IndentingNewLine]", "SWAPGate", RowBox[{"[", "]"}], ":=", RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"1", ",", "0", ",", "0", ",", "0"}], "}"}], ",", RowBox[{"{", RowBox[{"0", ",", "0", ",", "1", ",", "0"}], "}"}], ",", RowBox[{"{", RowBox[{"0", ",", "1", ",", "0", ",", "0"}], "}"}], ",", RowBox[{"{", RowBox[{"0", ",", "0", ",", "0", ",", "1"}], "}"}]}], "}"}], ";", "\n", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Constructing", " ", "a", " ", "quantum", " ", "register", " ", "(generate", " ", "arbitrary", " ", "basis", " ", "states)"}], "*)"}], "\[IndentingNewLine]", "BasisKet", RowBox[{"[", "bits_List", "]"}], ":=", "UnitVector", RowBox[{"[", RowBox[{"2", "^", "Length", RowBox[{"[", "bits", "]"}], ",", "FromDigits", RowBox[{"[", RowBox[{"bits", ",", "2"}], "]"}], "+", "1"}], "]"}], ";", "\[IndentingNewLine]", "\n", "ZeroRegister", RowBox[{"[", "n_Integer", "]"}], ":=", "UnitVector", RowBox[{"[", RowBox[{"2", "^", "n", ",", "1"}], "]"}], ";", "\[IndentingNewLine]", "\n", "IntegerKet", RowBox[{"[", RowBox[{"x_Integer", ",", "n_Integer"}], "]"}], ":=", "UnitVector", RowBox[{"[", RowBox[{"2", "^", "n", ",", "x", "+", "1"}], "]"}], ";", "\n", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"to", " ", "apply", " ", "a", " ", "control", " ", "gate", " ", "to", " ", "any", " ", "two", " ", "qubits", " ", "(assuming", " ", "control", " ", "and", " ", "target", " ", "are", " ", "distinct", " ", "and", " ", "valid", " ", "indicies)"}], "*)"}], "\[IndentingNewLine]", "ControlledQubitGate", RowBox[{"[", RowBox[{"U_", ",", "control_", ",", "target_", ",", "n_"}], "]"}], ":=", "Module", RowBox[{"[", RowBox[{RowBox[{"{", RowBox[{"term0", ",", "term1"}], "}"}], ",", "term0", "=", "KroneckerProduct", "@@", "Table", RowBox[{"[", RowBox[{"If", RowBox[{"[", RowBox[{"j", "==", "control", ",", "P0", ",", "IGate", RowBox[{"[", "]"}]}], "]"}], ",", RowBox[{"{", RowBox[{"j", ",", "1", ",", "n"}], "}"}]}], "]"}], ";", "\[IndentingNewLine]", "term1", "=", "KroneckerProduct", "@@", "Table", RowBox[{"[", RowBox[{"Which", RowBox[{"[", RowBox[{"j", "==", "control", ",", "P1", ",", "j", "==", "target", ",", "U", ",", "True", ",", "IGate", RowBox[{"[", "]"}]}], "]"}], ",", RowBox[{"{", RowBox[{"j", ",", "1", ",", "n"}], "}"}]}], "]"}], ";", "\[IndentingNewLine]", "term0", "+", "term1"}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", "SingleQubitGate", RowBox[{"[", RowBox[{"U_", ",", "target_", ",", "n_"}], "]"}], ":=", "KroneckerProduct", "@@", "Table", RowBox[{"[", RowBox[{"If", RowBox[{"[", RowBox[{"j", "==", "target", ",", "U", ",", "IGate", RowBox[{"[", "]"}]}], "]"}], ",", RowBox[{"{", RowBox[{"j", ",", "1", ",", "n"}], "}"}]}], "]"}], ";", "\n", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Quantum", " ", "measurement", " ", "(very", " ", "important)"}], "*)"}], "\[IndentingNewLine]", "MeasurementProbabilities", RowBox[{"[", "psi_", "]"}], ":=", "Abs", RowBox[{"[", "psi", "]"}], "^", "2", ";", "\[IndentingNewLine]", "\n", "MeasureRegister", RowBox[{"[", "psi_", "]"}], ":=", "RandomChoice", RowBox[{"[", RowBox[{"N", RowBox[{"[", RowBox[{"MeasurementProbabilities", RowBox[{"[", "psi", "]"}]}], "]"}], "->", "Range", RowBox[{"[", RowBox[{"0", ",", "Length", RowBox[{"[", "psi", "]"}], "-", "1"}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "\n", RowBox[{"(*", RowBox[{"Measurement", " ", "as", " ", "a", " ", "binary", " ", "string"}], "*)"}], "MeasureBits", RowBox[{"[", "psi_", "]"}], ":=", "IntegerDigits", RowBox[{"[", RowBox[{"MeasureRegister", RowBox[{"[", "psi", "]"}], ",", "2", ",", "Log2", RowBox[{"[", RowBox[{"Length", RowBox[{"[", "psi", "]"}]}], "]"}]}], "]"}], ";", "\n", "\[IndentingNewLine]", RowBox[{"(*", "Test", "*)"}], "\[IndentingNewLine]", "psi", "=", "ZeroRegister", RowBox[{"[", "2", "]"}], ";", "\[IndentingNewLine]", "\n", "psi", "=", "SingleQubitGate", RowBox[{"[", RowBox[{"HGate", RowBox[{"[", "]"}], ",", "1", ",", "2"}], "]"}], ".", "psi", ";", "\[IndentingNewLine]", "\n", "psi", "=", "ControlledQubitGate", RowBox[{"[", RowBox[{"XGate", RowBox[{"[", "]"}], ",", "1", ",", "2", ",", "2"}], "]"}], ".", "psi", ";", "\[IndentingNewLine]", "\n", "Simplify", RowBox[{"[", "psi", "]"}], "\[IndentingNewLine]", "\n", "MeasurementProbabilities", RowBox[{"[", "psi", "]"}], "\[IndentingNewLine]", "\n", "UnitaryGateQ", RowBox[{"[", "U_", "]"}], ":=", "TrueQ", RowBox[{"[", RowBox[{"FullSimplify", RowBox[{"[", RowBox[{"ConjugateTranspose", RowBox[{"[", "U", "]"}], ".", "U", "==", "IdentityMatrix", RowBox[{"[", RowBox[{"Length", RowBox[{"[", "U", "]"}]}], "]"}]}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "\n", "UnitaryGateQ", RowBox[{"[", RowBox[{"HGate", RowBox[{"[", "]"}]}], "]"}], "\[IndentingNewLine]", "\n", "UnitaryGateQ", RowBox[{"[", RowBox[{"CNOTGate", RowBox[{"[", "]"}]}], "]"}], "\[IndentingNewLine]", "\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"count", " ", "qubits", " ", "in", " ", "a", " ", "counting", " ", "register"}], "*)"}], "\[IndentingNewLine]", "RegisterSizes", RowBox[{"[", "num_Integer", "]"}], "/;", "num", ">", "1", ":=", RowBox[{"{", RowBox[{"Ceiling", RowBox[{"[", RowBox[{"Log2", RowBox[{"[", RowBox[{"num", "^", "2"}], "]"}]}], "]"}], ",", "Ceiling", RowBox[{"[", RowBox[{"Log2", RowBox[{"[", "num", "]"}]}], "]"}]}], "}"}], ";"}]], "Input",ExpressionUUID->"6f9e9b2a-846a-49fc-9af8-803c3ce211bd"],
+
+Cell[BoxData[
+RowBox[{RowBox[{"(*", RowBox[{"quantum", " ", "modular", " ", "exponentiation", " ", "register"}], "*)"}], "\[IndentingNewLine]", "InitializeModularRegister", RowBox[{"[", RowBox[{"m_Integer", ",", "n_Integer"}], "]"}], ":=", "KroneckerProduct", RowBox[{"[", RowBox[{"ZeroRegister", RowBox[{"[", "m", "]"}], ",", "IntegerKet", RowBox[{"[", RowBox[{"1", ",", "n"}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", "UniformRegister", RowBox[{"[", "m_Integer", "]"}], ":=", "ConstantArray", RowBox[{"[", RowBox[{"1", "/", "Sqrt", RowBox[{"[", RowBox[{"2", "^", "m"}], "]"}], ",", "2", "^", "m"}], "]"}], ";", "\[IndentingNewLine]", "\n", "PrepareModularRegister", RowBox[{"[", RowBox[{"m_Integer", ",", "n_Integer"}], "]"}], ":=", "KroneckerProduct", RowBox[{"[", RowBox[{"UniformRegister", RowBox[{"[", "m", "]"}], ",", "IntegerKet", RowBox[{"[", RowBox[{"1", ",", "n"}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", "ModularMultiplicationGate", RowBox[{"[", RowBox[{"a_Integer", ",", "num_Integer", ",", "n_Integer"}], "]"}], ":=", "Module", RowBox[{"[", RowBox[{RowBox[{"{", RowBox[{"dim", "=", "2", "^", "n", ",", "image"}], "}"}], ",", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"num", "<", "2", "||", "dim", "<", "num", "||", "GCD", RowBox[{"[", RowBox[{"a", ",", "num"}], "]"}], "!=", "1", ",", "Return", RowBox[{"[", "$Failed", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "image", "=", "Table", RowBox[{"[", RowBox[{"If", RowBox[{"[", RowBox[{"y", "<", "num", ",", "Mod", RowBox[{"[", RowBox[{"a", " ", "y", ",", "num"}], "]"}], ",", "y"}], "]"}], ",", RowBox[{"{", RowBox[{"y", ",", "0", ",", "dim", "-", "1"}], "}"}]}], "]"}], ";", "\[IndentingNewLine]", "SparseArray", RowBox[{"[", RowBox[{"Table", RowBox[{"[", RowBox[{RowBox[{"{", RowBox[{"image", RowBox[{"[", RowBox[{"[", RowBox[{"y", "+", "1"}], "]"}], "]"}], "+", "1", ",", "y", "+", "1"}], "}"}], "->", "1", ",", RowBox[{"{", RowBox[{"y", ",", "0", ",", "dim", "-", "1"}], "}"}]}], "]"}], ",", RowBox[{"{", RowBox[{"dim", ",", "dim"}], "}"}]}], "]"}]}], "]"}], ";", "\[IndentingNewLine]"}]], "Input",ExpressionUUID->"2b023c55-2793-4a45-95c5-68c088afd32b"],
+
+Cell[BoxData[
+RowBox[{RowBox[{"(*", RowBox[{"now", " ", "let", " ", "us", " ", "construct", " ", "a", " ", "general", " ", "quantum", " ", "modular", " ", "exponentiation", " ", "gate"}], "*)"}], "\[IndentingNewLine]", "ModularExponentiationGate", RowBox[{"[", RowBox[{"a_Integer", ",", "num_Integer", ",", "m_Integer", ",", "n_Integer"}], "]"}], ":=", "Module", RowBox[{"[", RowBox[{RowBox[{"{", RowBox[{"id", ",", "controlledPower"}], "}"}], ",", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"ModularMultiplicationGate", RowBox[{"[", RowBox[{"a", ",", "num", ",", "n"}], "]"}], "===", "$Failed", ",", "Return", RowBox[{"[", "$Failed", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "id", RowBox[{"[", "d_", "]"}], ":=", "SparseArray", RowBox[{"[", RowBox[{RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"i_", ",", "i_"}], "}"}], "->", "1"}], "}"}], ",", RowBox[{"{", RowBox[{"d", ",", "d"}], "}"}]}], "]"}], ";", "\[IndentingNewLine]", "controlledPower", RowBox[{"[", "j_", "]"}], ":=", "KroneckerProduct", RowBox[{"[", RowBox[{"id", RowBox[{"[", RowBox[{"2", "^", RowBox[{"(", RowBox[{"j", "-", "1"}], ")"}]}], "]"}], ",", "SparseArray", RowBox[{"[", "P0", "]"}], ",", "id", RowBox[{"[", RowBox[{"2", "^", RowBox[{"(", RowBox[{"m", "-", "j"}], ")"}]}], "]"}], ",", "id", RowBox[{"[", RowBox[{"2", "^", "n"}], "]"}]}], "]"}], "+", "KroneckerProduct", RowBox[{"[", RowBox[{"id", RowBox[{"[", RowBox[{"2", "^", RowBox[{"(", RowBox[{"j", "-", "1"}], ")"}]}], "]"}], ",", "SparseArray", RowBox[{"[", "P1", "]"}], ",", "id", RowBox[{"[", RowBox[{"2", "^", RowBox[{"(", RowBox[{"m", "-", "j"}], ")"}]}], "]"}], ",", "ModularMultiplicationGate", RowBox[{"[", RowBox[{"PowerMod", RowBox[{"[", RowBox[{"a", ",", "2", "^", RowBox[{"(", RowBox[{"m", "-", "j"}], ")"}], ",", "num"}], "]"}], ",", "num", ",", "n"}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "Dot", "@@", "Table", RowBox[{"[", RowBox[{"controlledPower", RowBox[{"[", "j", "]"}], ",", RowBox[{"{", RowBox[{"j", ",", "1", ",", "m"}], "}"}]}], "]"}]}], "]"}], ";"}]], "Input",ExpressionUUID->"3394d54c-a3dc-4fe5-9dc6-13cbc875cffe"],
+
+Cell[BoxData[
+RowBox[{RowBox[{"(*", RowBox[{"for", " ", "the", " ", "general", " ", "function"}], "*)"}], "\[IndentingNewLine]", "ModularExponentiationRegister", RowBox[{"[", RowBox[{"a_Integer", ",", "num_Integer", ",", "m_Integer", ",", "n_Integer"}], "]"}], ":=", "Module", RowBox[{"[", RowBox[{RowBox[{"{", RowBox[{"u", ",", "psi"}], "}"}], ",", "u", "=", "ModularExponentiationGate", RowBox[{"[", RowBox[{"a", ",", "num", ",", "m", ",", "n"}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"u", "===", "$Failed", ",", "Return", RowBox[{"[", "$Failed", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "psi", "=", "PrepareModularRegister", RowBox[{"[", RowBox[{"m", ",", "n"}], "]"}], ";", "\[IndentingNewLine]", "u", ".", "psi"}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"now", " ", "let", " ", "us", " ", "construct", " ", "our", " ", "QFT", " ", "functions", " "}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"analytical", " ", "QFT", " ", "function", " ", "using", " ", "the", " ", "QFT", " ", "matrix"}], "*)"}], "\[IndentingNewLine]", "QFTGate", RowBox[{"[", RowBox[{"n_Integer", "?", "Positive"}], "]"}], ":=", "Module", RowBox[{"[", RowBox[{RowBox[{"{", RowBox[{"q", "=", "2", "^", "n"}], "}"}], ",", "Table", RowBox[{"[", RowBox[{"Exp", RowBox[{"[", RowBox[{"2", " ", "Pi", " ", "I", " ", "k", " ", "x", "/", "q"}], "]"}], "/", "Sqrt", RowBox[{"[", "q", "]"}], ",", RowBox[{"{", RowBox[{"k", ",", "0", ",", "q", "-", "1"}], "}"}], ",", RowBox[{"{", RowBox[{"x", ",", "0", ",", "q", "-", "1"}], "}"}]}], "]"}]}], "]"}], ";", "\[IndentingNewLine]"}]], "Input",ExpressionUUID->"840beff8-6810-4eb0-992b-9b47f0e9289a"],
+
+Cell[BoxData[
+RowBox[{RowBox[{"(*", RowBox[{" ", "inverse", " ", "analytical", " ", "QFT"}], "*)"}], "\[IndentingNewLine]", "InverseQFTGate", RowBox[{"[", RowBox[{"n_Integer", "?", "Positive"}], "]"}], ":=", "ConjugateTranspose", RowBox[{"[", RowBox[{"QFTGate", RowBox[{"[", "n", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"to", " ", "apply", " ", "QFT", " ", "to", " ", "an", " ", "arbitrary", " ", "quantum", " ", "state", " "}], "*)"}], "\[IndentingNewLine]", "ApplyQFT", RowBox[{"[", RowBox[{"psi_", "?", "VectorQ"}], "]"}], ":=", "Module", RowBox[{"[", RowBox[{RowBox[{"{", RowBox[{"n", "=", "Log2", RowBox[{"[", RowBox[{"Length", RowBox[{"[", "psi", "]"}]}], "]"}]}], "}"}], ",", "If", RowBox[{"[", RowBox[{"!", "IntegerQ", RowBox[{"[", "n", "]"}], "||", "n", "<", "1", ",", "Return", RowBox[{"[", "$Failed", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "QFTGate", RowBox[{"[", "n", "]"}], ".", "psi"}], "]"}], ";", "\[IndentingNewLine]", "\n", "ApplyInverseQFT", RowBox[{"[", RowBox[{"psi_", "?", "VectorQ"}], "]"}], ":=", "Module", RowBox[{"[", RowBox[{RowBox[{"{", RowBox[{"n", "=", "Log2", RowBox[{"[", RowBox[{"Length", RowBox[{"[", "psi", "]"}]}], "]"}]}], "}"}], ",", "If", RowBox[{"[", RowBox[{"!", "IntegerQ", RowBox[{"[", "n", "]"}], "||", "n", "<", "1", ",", "Return", RowBox[{"[", "$Failed", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "InverseQFTGate", RowBox[{"[", "n", "]"}], ".", "psi"}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", "ApplyRegisterInverseQFT", RowBox[{"[", RowBox[{"psi_", "?", "VectorQ", ",", "m_Integer", ",", "n_Integer"}], "]"}], ":=", "Module", RowBox[{"[", RowBox[{RowBox[{"{", "amplitudes", "}"}], ",", "If", RowBox[{"[", RowBox[{"Length", RowBox[{"[", "psi", "]"}], "!=", "2", "^", RowBox[{"(", RowBox[{"m", "+", "n"}], ")"}], ",", "Return", RowBox[{"[", "$Failed", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "amplitudes", "=", "ArrayReshape", RowBox[{"[", RowBox[{"Normal", RowBox[{"[", "psi", "]"}], ",", RowBox[{"{", RowBox[{"2", "^", "m", ",", "2", "^", "n"}], "}"}]}], "]"}], ";", "\[IndentingNewLine]", "Flatten", RowBox[{"[", RowBox[{"If", RowBox[{"[", RowBox[{"MatrixQ", RowBox[{"[", RowBox[{"amplitudes", ",", "InexactNumberQ"}], "]"}], ",", "Transpose", RowBox[{"[", RowBox[{"InverseFourier", "/@", "Transpose", RowBox[{"[", "amplitudes", "]"}]}], "]"}], ",", "InverseQFTGate", RowBox[{"[", "m", "]"}], ".", "amplitudes"}], "]"}]}], "]"}]}], "]"}], ";"}]], "Input",ExpressionUUID->"bdae90d9-e162-4969-a705-3916cfae6973"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Controlled", " ", "phase", " ", "rotation", " ", "between", " ", 
+    "arbitrary", " ", "qubits"}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"ControlledPhaseQubitGate", "[", 
+      RowBox[{"theta_", ",", "control_", ",", "target_", ",", "n_"}], "]"}], ":=", 
+     RowBox[{"ControlledQubitGate", "[", 
+      RowBox[{
+       RowBox[{"PhaseGate", "[", "theta", "]"}], ",", "control", ",", 
+       "target", ",", "n"}], "]"}]}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"Controlled", " ", "Rk", " ", "rotation"}], "*)"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"ControlledRkQubitGate", "[", 
+      RowBox[{"k_", ",", "control_", ",", "target_", ",", "n_"}], "]"}], ":=", 
+     RowBox[{"ControlledPhaseQubitGate", "[", 
+      RowBox[{
+       RowBox[{"2", " ", 
+        RowBox[{"Pi", "/", 
+         RowBox[{"2", "^", "k"}]}]}], ",", "control", ",", "target", ",", 
+       "n"}], "]"}]}], ";"}], "\[IndentingNewLine]"}]}]], "Input",
+ CellChangeTimes->{4.0058340108484993`*^9, 
+  4.005911367438362*^9},ExpressionUUID->"70a26d71-e802-4d49-9f73-\
+e1cb5b8277b1"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Quantum", " ", "measurement", " ", "and", " ", "period", " ", 
+    "recovery"}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{
+   "Counting", " ", "register", " ", "measurement", " ", "probabilities"}], 
+   "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"CountingRegisterProbabilities", "[", 
+      RowBox[{"psi_", ",", "m_", ",", "n_"}], "]"}], ":=", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", "amplitudes", "}"}], ",", 
+       RowBox[{
+        RowBox[{"If", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"Length", "[", "psi", "]"}], "!=", 
+           RowBox[{"2", "^", 
+            RowBox[{"(", 
+             RowBox[{"m", "+", "n"}], ")"}]}]}], ",", 
+          RowBox[{"Return", "[", "$Failed", "]"}]}], "]"}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"amplitudes", "=", 
+         RowBox[{"ArrayReshape", "[", 
+          RowBox[{"psi", ",", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"2", "^", "m"}], ",", 
+             RowBox[{"2", "^", "n"}]}], "}"}]}], "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"Total", "/@", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"Abs", "[", "amplitudes", "]"}], "^", "2"}], ")"}]}]}]}], 
+      "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Measure", " ", "only", " ", "the", " ", "counting", " ", "register"}], 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"MeasureCountingRegister", "[", 
+      RowBox[{"psi_", ",", "m_", ",", "n_"}], "]"}], ":=", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", "probabilities", "}"}], ",", 
+       RowBox[{
+        RowBox[{"probabilities", "=", 
+         RowBox[{"CountingRegisterProbabilities", "[", 
+          RowBox[{"psi", ",", "m", ",", "n"}], "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"If", "[", 
+         RowBox[{
+          RowBox[{"probabilities", "===", "$Failed"}], ",", 
+          RowBox[{"Return", "[", "$Failed", "]"}]}], "]"}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"RandomChoice", "[", 
+         RowBox[{
+          RowBox[{"N", "[", "probabilities", "]"}], "->", 
+          RowBox[{"Range", "[", 
+           RowBox[{"0", ",", 
+            RowBox[{
+             RowBox[{"2", "^", "m"}], "-", "1"}]}], "]"}]}], "]"}]}]}], 
+      "]"}]}], ";"}]}]}]], "Input",
+ CellChangeTimes->{{4.005911333038043*^9, 4.005911339216638*^9}, {
+  4.005911584200424*^9, 
+  4.005911608149745*^9}},ExpressionUUID->"c523873f-174d-4962-b43b-\
+dc18823c1fc7"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"test", " ", "2"}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"a", "=", "2"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"num", "=", "15"}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"m", "=", "3"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"n", "=", "4"}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"Modular", " ", "exponentiation"}], "*)"}], "\[IndentingNewLine]",
+    "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"psi2", "=", 
+     RowBox[{"ModularExponentiationRegister", "[", 
+      RowBox[{"a", ",", "num", ",", "m", ",", "n"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"Inverse", " ", "QFT"}], "*)"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"psi3", "=", 
+     RowBox[{"ApplyRegisterInverseQFT", "[", 
+      RowBox[{"psi2", ",", "m", ",", "n"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", "Measurement", "*)"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"k", "=", 
+     RowBox[{"MeasureCountingRegister", "[", 
+      RowBox[{"psi3", ",", "m", ",", "n"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Measured integer: \>\"", ",", "k"}], "]"}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Measured state: \>\"", ",", 
+      RowBox[{"Ket", "[", 
+       RowBox[{"IntegerString", "[", 
+        RowBox[{"k", ",", "2", ",", "m"}], "]"}], "]"}]}], "]"}], 
+    ";"}]}]}]], "Input",
+ CellChangeTimes->{{4.005911659648573*^9, 4.005911665429164*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"aa527573-eb48-435b-87e4-fb40375bed01"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Collapse", " ", "the", " ", "state", " ", "after", " ", "measuring", " ", 
+    "k"}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{"CollapseCountingRegister", "[", 
+     RowBox[{"psi_", ",", "k_", ",", "m_", ",", "n_"}], "]"}], ":=", 
+    RowBox[{"Module", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"amplitudes", ",", "collapsed", ",", "probability"}], "}"}], 
+      ",", 
+      RowBox[{
+       RowBox[{"If", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{
+           RowBox[{"Length", "[", "psi", "]"}], "!=", 
+           RowBox[{"2", "^", 
+            RowBox[{"(", 
+             RowBox[{"m", "+", "n"}], ")"}]}]}], "||", 
+          RowBox[{"!", 
+           RowBox[{"IntegerQ", "[", "k", "]"}]}], "||", 
+          RowBox[{"k", "<", "0"}], "||", 
+          RowBox[{"k", ">=", 
+           RowBox[{"2", "^", "m"}]}]}], ",", 
+         RowBox[{"Return", "[", "$Failed", "]"}]}], "]"}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"amplitudes", "=", 
+        RowBox[{"ArrayReshape", "[", 
+         RowBox[{"psi", ",", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"2", "^", "m"}], ",", 
+            RowBox[{"2", "^", "n"}]}], "}"}]}], "]"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"probability", "=", 
+        RowBox[{"Total", "[", 
+         RowBox[{
+          RowBox[{"Abs", "[", 
+           RowBox[{"amplitudes", "[", 
+            RowBox[{"[", 
+             RowBox[{"k", "+", "1"}], "]"}], "]"}], "]"}], "^", "2"}], 
+         "]"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"If", "[", 
+        RowBox[{
+         RowBox[{"TrueQ", "[", 
+          RowBox[{"probability", "==", "0"}], "]"}], ",", 
+         RowBox[{"Return", "[", "$Failed", "]"}]}], "]"}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"collapsed", "=", 
+        RowBox[{"ConstantArray", "[", 
+         RowBox[{"0", ",", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"2", "^", "m"}], ",", 
+            RowBox[{"2", "^", "n"}]}], "}"}]}], "]"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"collapsed", "[", 
+         RowBox[{"[", 
+          RowBox[{"k", "+", "1"}], "]"}], "]"}], "=", 
+        RowBox[{
+         RowBox[{"amplitudes", "[", 
+          RowBox[{"[", 
+           RowBox[{"k", "+", "1"}], "]"}], "]"}], "/", 
+         RowBox[{"Sqrt", "[", "probability", "]"}]}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"Flatten", "[", "collapsed", "]"}]}]}], "]"}]}], 
+   ";"}]}]], "Input",
+ CellChangeTimes->{4.0059117212107234`*^9},
+ CellLabel->"In[10]:=",ExpressionUUID->"5903d5af-654e-4d86-81a8-10e53ac2a83f"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Extract", " ", "potential", " ", "periods"}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"PeriodCandidates", "[", 
+      RowBox[{"k_Integer", ",", "m_Integer", ",", "num_Integer"}], "]"}], ":=", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"q", ",", "fraction", ",", "convergents", ",", "candidates"}],
+         "}"}], ",", 
+       RowBox[{
+        RowBox[{"q", "=", 
+         RowBox[{"2", "^", "m"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"If", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"k", "<=", "0"}], "||", 
+           RowBox[{"k", ">=", "q"}]}], ",", 
+          RowBox[{"Return", "[", 
+           RowBox[{"{", "}"}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", 
+        RowBox[{"fraction", "=", 
+         RowBox[{"k", "/", "q"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"convergents", "=", 
+         RowBox[{"Convergents", "[", "fraction", "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"candidates", "=", 
+         RowBox[{"Denominator", "/@", "convergents"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"DeleteDuplicates", "[", 
+         RowBox[{"Select", "[", 
+          RowBox[{"candidates", ",", 
+           RowBox[{
+            RowBox[{"1", "<", "#", "<", "num"}], "&"}]}], "]"}], "]"}]}]}], 
+      "]"}]}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Verify", " ", "a", " ", "candidate", " ", "period"}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"ValidPeriodQ", "[", 
+      RowBox[{"a_Integer", ",", "num_Integer", ",", "r_Integer"}], "]"}], ":=", 
+     RowBox[{
+      RowBox[{"r", ">", "0"}], "&&", 
+      RowBox[{
+       RowBox[{"PowerMod", "[", 
+        RowBox[{"a", ",", "r", ",", "num"}], "]"}], "==", "1"}]}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Reduce", " ", "a", " ", "valid", " ", "return", " ", "exponent", " ", 
+     "to", " ", "its", " ", "minimum"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"ReducePeriod", "[", 
+      RowBox[{"a_Integer", ",", "num_Integer", ",", "r_Integer"}], "]"}], ":=", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"period", "=", "r"}], ",", "primes"}], "}"}], ",", 
+       RowBox[{
+        RowBox[{"If", "[", 
+         RowBox[{
+          RowBox[{"!", 
+           RowBox[{"ValidPeriodQ", "[", 
+            RowBox[{"a", ",", "num", ",", "r"}], "]"}]}], ",", 
+          RowBox[{"Return", "[", "$Failed", "]"}]}], "]"}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"primes", "=", 
+         RowBox[{"First", "/@", 
+          RowBox[{"FactorInteger", "[", "r", "]"}]}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"Do", "[", 
+         RowBox[{
+          RowBox[{"While", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{
+              RowBox[{"Mod", "[", 
+               RowBox[{"period", ",", "p"}], "]"}], "==", "0"}], "&&", 
+             RowBox[{
+              RowBox[{"PowerMod", "[", 
+               RowBox[{"a", ",", 
+                RowBox[{"period", "/", "p"}], ",", "num"}], "]"}], "==", 
+              "1"}]}], ",", 
+            RowBox[{"period", "=", 
+             RowBox[{"period", "/", "p"}]}]}], "]"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"p", ",", "primes"}], "}"}]}], "]"}], ";", 
+        "\[IndentingNewLine]", "period"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Recover", " ", "period", " ", "from", " ", "a", " ", "quantum", " ", 
+     "measurement"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"RecoverPeriod", "[", 
+      RowBox[{
+      "k_Integer", ",", "m_Integer", ",", "a_Integer", ",", "num_Integer"}], 
+      "]"}], ":=", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"candidates", ",", "valid"}], "}"}], ",", 
+       RowBox[{
+        RowBox[{"candidates", "=", 
+         RowBox[{"PeriodCandidates", "[", 
+          RowBox[{"k", ",", "m", ",", "num"}], "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"valid", "=", 
+         RowBox[{"Select", "[", 
+          RowBox[{"candidates", ",", 
+           RowBox[{
+            RowBox[{"ValidPeriodQ", "[", 
+             RowBox[{"a", ",", "num", ",", "#"}], "]"}], "&"}]}], "]"}]}], 
+        ";", "\[IndentingNewLine]", 
+        RowBox[{"If", "[", 
+         RowBox[{
+          RowBox[{"valid", "==", 
+           RowBox[{"{", "}"}]}], ",", 
+          RowBox[{"Return", "[", "$Failed", "]"}]}], "]"}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"ReducePeriod", "[", 
+         RowBox[{"a", ",", "num", ",", 
+          RowBox[{"Min", "[", "valid", "]"}]}], "]"}]}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Recover", " ", "period", " ", "from", " ", "multiple", " ", 
+     "measurements"}], "*)"}], 
+   RowBox[{
+    RowBox[{
+     RowBox[{"RecoverPeriodMultiple", "[", 
+      RowBox[{
+      "measurements_List", ",", "m_Integer", ",", "a_Integer", ",", 
+       "num_Integer"}], "]"}], ":=", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"candidates", "=", 
+          RowBox[{"{", "1", "}"}]}], ",", "new", ",", "valid"}], "}"}], ",", 
+       RowBox[{
+        RowBox[{"Do", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"new", "=", 
+            RowBox[{"PeriodCandidates", "[", 
+             RowBox[{"k", ",", "m", ",", "num"}], "]"}]}], ";", 
+           "\[IndentingNewLine]", 
+           RowBox[{"candidates", "=", 
+            RowBox[{"DeleteDuplicates", "[", 
+             RowBox[{"Join", "[", 
+              RowBox[{"candidates", ",", "new", ",", 
+               RowBox[{"Flatten", "[", 
+                RowBox[{"Outer", "[", 
+                 RowBox[{"LCM", ",", "candidates", ",", "new"}], "]"}], 
+                "]"}]}], "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+           RowBox[{"candidates", "=", 
+            RowBox[{"Select", "[", 
+             RowBox[{"candidates", ",", 
+              RowBox[{
+               RowBox[{"#", "<", "num"}], "&"}]}], "]"}]}]}], ",", 
+          RowBox[{"{", 
+           RowBox[{"k", ",", "measurements"}], "}"}]}], "]"}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"valid", "=", 
+         RowBox[{"Select", "[", 
+          RowBox[{"candidates", ",", 
+           RowBox[{
+            RowBox[{"ValidPeriodQ", "[", 
+             RowBox[{"a", ",", "num", ",", "#"}], "]"}], "&"}]}], "]"}]}], 
+        ";", "\[IndentingNewLine]", 
+        RowBox[{"If", "[", 
+         RowBox[{
+          RowBox[{"valid", "==", 
+           RowBox[{"{", "}"}]}], ",", 
+          RowBox[{"Return", "[", "$Failed", "]"}]}], "]"}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"ReducePeriod", "[", 
+         RowBox[{"a", ",", "num", ",", 
+          RowBox[{"Min", "[", "valid", "]"}]}], "]"}]}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Prime", " ", "factorization", " ", "using", " ", "GCD", " ", 
+     RowBox[{"(", 
+      RowBox[{"Euclids", " ", "Algorithm"}], ")"}]}], "*)"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Euclid", "'"}], "s", " ", 
+     RowBox[{"algorithm", ":", 
+      RowBox[{"recursive", " ", "implementation"}]}]}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"EuclideanGCD", "[", 
+      RowBox[{"a_Integer", ",", "0"}], "]"}], ":=", 
+     RowBox[{"Abs", "[", "a", "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"EuclideanGCD", "[", 
+      RowBox[{"a_Integer", ",", "b_Integer"}], "]"}], ":=", 
+     RowBox[{"EuclideanGCD", "[", 
+      RowBox[{"b", ",", 
+       RowBox[{"Mod", "[", 
+        RowBox[{"a", ",", "b"}], "]"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Euclid", "'"}], "s", " ", 
+     RowBox[{"algorithm", ":", 
+      RowBox[{"iterative", " ", "implementation"}]}]}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"EuclideanGCDIterative", "[", 
+      RowBox[{"a_Integer", ",", "b_Integer"}], "]"}], ":=", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"x", "=", 
+          RowBox[{"Abs", "[", "a", "]"}]}], ",", 
+         RowBox[{"y", "=", 
+          RowBox[{"Abs", "[", "b", "]"}]}], ",", "remainder"}], "}"}], ",", 
+       RowBox[{
+        RowBox[{"While", "[", 
+         RowBox[{
+          RowBox[{"y", "!=", "0"}], ",", 
+          RowBox[{
+           RowBox[{"remainder", "=", 
+            RowBox[{"Mod", "[", 
+             RowBox[{"x", ",", "y"}], "]"}]}], ";", "\[IndentingNewLine]", 
+           RowBox[{"x", "=", "y"}], ";", "\[IndentingNewLine]", 
+           RowBox[{"y", "=", "remainder"}], ";"}]}], "]"}], ";", 
+        "\[IndentingNewLine]", "x"}]}], "]"}]}], ";"}], "\[IndentingNewLine]",
+    "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Euclidean", " ", "algorithm", " ", "with", " ", "intermediate", " ", 
+     "steps"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"EuclideanGCDSteps", "[", 
+      RowBox[{"a_Integer", ",", "b_Integer"}], "]"}], ":=", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"x", "=", 
+          RowBox[{"Abs", "[", "a", "]"}]}], ",", 
+         RowBox[{"y", "=", 
+          RowBox[{"Abs", "[", "b", "]"}]}], ",", "quotient", ",", 
+         "remainder"}], "}"}], ",", 
+       RowBox[{
+        RowBox[{"While", "[", 
+         RowBox[{
+          RowBox[{"y", "!=", "0"}], ",", 
+          RowBox[{
+           RowBox[{"quotient", "=", 
+            RowBox[{"Quotient", "[", 
+             RowBox[{"x", ",", "y"}], "]"}]}], ";", "\[IndentingNewLine]", 
+           RowBox[{"remainder", "=", 
+            RowBox[{"Mod", "[", 
+             RowBox[{"x", ",", "y"}], "]"}]}], ";", "\[IndentingNewLine]", 
+           RowBox[{"Print", "[", 
+            RowBox[{
+            "x", ",", "\"\< = \>\"", ",", "quotient", ",", "\"\< (\>\"", ",", 
+             "y", ",", "\"\<) + \>\"", ",", "remainder"}], "]"}], ";", 
+           "\[IndentingNewLine]", 
+           RowBox[{"x", "=", "y"}], ";", "\[IndentingNewLine]", 
+           RowBox[{"y", "=", "remainder"}], ";"}]}], "]"}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"Print", "[", 
+         RowBox[{"\"\<GCD = \>\"", ",", "x"}], "]"}], ";", 
+        "\[IndentingNewLine]", "x"}]}], "]"}]}], ";"}]}]}]], "Input",
+ CellChangeTimes->{{4.005911764061559*^9, 4.0059117666622577`*^9}, {
+  4.0059118005790606`*^9, 4.005911878755995*^9}, {4.005911911396962*^9, 
+  4.005911927335984*^9}, {4.0059120280794315`*^9, 
+  4.005912085769526*^9}},ExpressionUUID->"ab722ac6-45b7-491f-b812-\
+e5157c098418"],
+
+Cell[BoxData[
+RowBox[{"\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Extract", " ", "factors", " ", "using", " ", "the", " ", "recovered", " ", "quantum", " ", "period"}], "*)"}], "\[IndentingNewLine]", "FactorsFromPeriod", RowBox[{"[", RowBox[{"a_Integer", ",", "num_Integer", ",", "r_Integer"}], "]"}], ":=", "Module", RowBox[{"[", RowBox[{RowBox[{"{", RowBox[{"x", ",", "p", ",", "q"}], "}"}], ",", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Validate", " ", "input"}], "*)"}], "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"!", RowBox[{"(", RowBox[{"1", "<", "a", "<", "num"}], ")"}], "||", "r", "<=", "0", "||", "EuclideanGCD", RowBox[{"[", RowBox[{"a", ",", "num"}], "]"}], "!=", "1", ",", "Return", RowBox[{"[", "$Failed", "]"}]}], "]"}], ";", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Verify", " ", "the", " ", "recovered", " ", "period"}], "*)"}], "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"PowerMod", RowBox[{"[", RowBox[{"a", ",", "r", ",", "num"}], "]"}], "!=", "1", ",", "Return", RowBox[{"[", "$Failed", "]"}]}], "]"}], ";", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Period", " ", "must", " ", "be", " ", "even"}], "*)"}], "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"OddQ", RowBox[{"[", "r", "]"}], ",", "Return", RowBox[{"[", "$Failed", "]"}]}], "]"}], ";", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Calculate", " ", "a^(r/2)", " ", "mod", " ", "N"}], "*)"}], "\[IndentingNewLine]", "x", "=", "PowerMod", RowBox[{"[", RowBox[{"a", ",", "r", "/", "2", ",", "num"}], "]"}], ";", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Reject", " ", "trivial", " ", "square", " ", "roots", " ", "of", " ", "unity"}], "*)"}], "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"x", "==", "1", "||", "x", "==", "num", "-", "1", ",", "Return", RowBox[{"[", "$Failed", "]"}]}], "]"}], ";", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Calculate", " ", "factors", " ", "using", " ", "Euclid's", " ", "algorithm"}], "*)"}], "\[IndentingNewLine]", "p", "=", "EuclideanGCD", RowBox[{"[", RowBox[{"x", "-", "1", ",", "num"}], "]"}], ";", "\[IndentingNewLine]", "q", "=", "EuclideanGCD", RowBox[{"[", RowBox[{"x", "+", "1", ",", "num"}], "]"}], ";", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Verify", " ", "nontrivial", " ", "factors"}], "*)"}], "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"1", "<", "p", "<", "num", "&&", "1", "<", "q", "<", "num", ",", "Sort", RowBox[{"[", RowBox[{"{", RowBox[{"p", ",", "q"}], "}"}], "]"}], ",", "$Failed"}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", "$ShorMaxQubits", "=", "24", ";", "\[IndentingNewLine]", "\[IndentingNewLine]", "ClassicalPreprocessing", RowBox[{"[", "num_Integer", "]"}], ":=", "Module", RowBox[{"[", RowBox[{RowBox[{"{", RowBox[{"powers", ",", "b"}], "}"}], ",", "If", RowBox[{"[", RowBox[{"num", "<", "2", ",", "Return", RowBox[{"[", "$Failed", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"PrimeQ", RowBox[{"[", "num", "]"}], ",", "Return", RowBox[{"[", RowBox[{"{", "num", "}"}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"EvenQ", RowBox[{"[", "num", "]"}], ",", "Return", RowBox[{"[", RowBox[{"Sort", RowBox[{"[", RowBox[{"{", RowBox[{"2", ",", "num", "/", "2"}], "}"}], "]"}]}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "powers", "=", "Select", RowBox[{"[", RowBox[{"Range", RowBox[{"[", RowBox[{"Floor", RowBox[{"[", RowBox[{"Log2", RowBox[{"[", "num", "]"}]}], "]"}], ",", "2", ",", "-", "1"}], "]"}], ",", "Floor", RowBox[{"[", RowBox[{"num", "^", RowBox[{"(", RowBox[{"1", "/", "#"}], ")"}]}], "]"}], "^", "#", "==", "num", "&"}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"powers", "!=", RowBox[{"{", "}"}], ",", "b", "=", "num", "^", RowBox[{"(", RowBox[{"1", "/", "First", RowBox[{"[", "powers", "]"}]}], ")"}], ";", "Return", RowBox[{"[", RowBox[{"Sort", RowBox[{"[", RowBox[{"{", RowBox[{"b", ",", "num", "/", "b"}], "}"}], "]"}]}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "$Failed"}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", "QuantumPeriodFindingFast", RowBox[{"[", RowBox[{"a_Integer", ",", "num_Integer", ",", "maxShots_Integer", ",", "verbose_", ":", "True"}], "]"}], ":=", "Module", RowBox[{"[", RowBox[{RowBox[{"{", RowBox[{"m", ",", "n", ",", "q", ",", "values", ",", "probabilities", ",", "column", ",", "shots"}], "}"}], ",", RowBox[{"{", RowBox[{"m", ",", "n"}], "}"}], "=", "RegisterSizes", RowBox[{"[", "num", "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"m", "+", "n", ">", "$ShorMaxQubits", ",", "m", "=", "$ShorMaxQubits", "-", "n", ";", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", RowBox[{"\"Warning: \"", ",", "Total", RowBox[{"[", RowBox[{"RegisterSizes", RowBox[{"[", "num", "]"}]}], "]"}], ",", "\" qubits exceeds $ShorMaxQubits = \"", ",", "$ShorMaxQubits", ",", "\", using \"", ",", "m", ",", "\" counting qubits (lower success per shot).\""}], "]"}]}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"m", "<", "n", ",", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", RowBox[{"\"N is too large to simulate with $ShorMaxQubits = \"", ",", "$ShorMaxQubits", ",", "\". Increase $ShorMaxQubits (memory and time grow as 2^qubits).\""}], "]"}]}], "]"}], ";", "Return", RowBox[{"[", "$Failed", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "q", "=", "2", "^", "m", ";", "\[IndentingNewLine]", "values", "=", "PowerMod", RowBox[{"[", RowBox[{"a", ",", "Range", RowBox[{"[", RowBox[{"0", ",", "q", "-", "1"}], "]"}], ",", "num"}], "]"}], ";", "\[IndentingNewLine]", "probabilities", "=", "ConstantArray", RowBox[{"[", RowBox[{"0.", ",", "q"}], "]"}], ";", "\[IndentingNewLine]", "Do", RowBox[{"[", RowBox[{"column", "=", "N", RowBox[{"[", RowBox[{"1", "-", "Unitize", RowBox[{"[", RowBox[{"values", "-", "y"}], "]"}]}], "]"}], "/", "Sqrt", RowBox[{"[", RowBox[{"N", RowBox[{"[", "q", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "probabilities", "=", "probabilities", "+", "Abs", RowBox[{"[", RowBox[{"InverseFourier", RowBox[{"[", "column", "]"}]}], "]"}], "^", "2", ",", RowBox[{"{", RowBox[{"y", ",", "Union", RowBox[{"[", "values", "]"}]}], "}"}]}], "]"}], ";", "\[IndentingNewLine]", "shots", "=", "RandomChoice", RowBox[{"[", RowBox[{"probabilities", "->", "Range", RowBox[{"[", RowBox[{"0", ",", "q", "-", "1"}], "]"}], ",", "maxShots"}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", RowBox[{"\"Counting qubits: \"", ",", "m", ",", "\", work qubits: \"", ",", "n"}], "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", RowBox[{"\"Measured integers: \"", ",", "shots"}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "RecoverPeriodMultiple", RowBox[{"[", RowBox[{"shots", ",", "m", ",", "a", ",", "num"}], "]"}]}], "]"}], ";"}]], "Input",ExpressionUUID->"a6c9d554-2bd2-4a29-80e2-fa2f513fc685"],
+
+Cell[BoxData[
+RowBox[{"\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{".Complete", " ", "automated", " ", "Shor's", " ", "algorithm"}], "*)"}], "\[IndentingNewLine]", "ShorAlgorithm", RowBox[{"[", RowBox[{"num_Integer", ",", "maxAttempts_Integer", ":", "10", ",", "maxShots_Integer", ":", "20", ",", "verbose_", ":", "True"}], "]"}], ":=", "Module", RowBox[{"[", RowBox[{RowBox[{"{", RowBox[{"a", ",", "r", ",", "d", ",", "x", ",", "p", ",", "q", ",", "classicalFactors", ",", "attemptedBases", "=", RowBox[{"{", "}"}], ",", "availableBases", ",", "attempt", ",", "result"}], "}"}], ",", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Validate", " ", "input"}], "*)"}], "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"num", "<", "2", "||", "maxAttempts", "<", "1", "||", "maxShots", "<", "1", ",", "Print", RowBox[{"[", "\"\<Invalid input.\>\"", "]"}], ";", "\[IndentingNewLine]", "Return", RowBox[{"[", "$Failed", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", "\"\<================================\>\"", "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", "\"\<SHOR'S ALGORITHM\>\"", "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", RowBox[{"\"\<Number to factor: \>\"", ",", "num"}], "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", "\"\<================================\>\"", "]"}], ";"}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{" ", "Classical", " ", "preprocessing", " "}], "*)"}], "\[IndentingNewLine]", "classicalFactors", "=", "ClassicalPreprocessing", RowBox[{"[", "num", "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"classicalFactors", "=!=", "$Failed", ",", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", RowBox[{"\"\<Classical preprocessing result: \>\"", ",", "classicalFactors"}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "Return", RowBox[{"[", "classicalFactors", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{" ", "repeat", " ", "factorization", " "}], "*)"}], "\[IndentingNewLine]", "result", "=", "Catch", RowBox[{"[", RowBox[{"Do", RowBox[{"[", RowBox[{RowBox[{"(*", RowBox[{"Select", " ", "a", " ", "random", " ", "unused", " ", "base"}], "*)"}], "availableBases", "=", "Complement", RowBox[{"[", RowBox[{"Range", RowBox[{"[", RowBox[{"2", ",", "num", "-", "1"}], "]"}], ",", "attemptedBases"}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"availableBases", "==", RowBox[{"{", "}"}], ",", "Break", RowBox[{"[", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "a", "=", "RandomChoice", RowBox[{"[", "availableBases", "]"}], ";", "\[IndentingNewLine]", "AppendTo", RowBox[{"[", RowBox[{"attemptedBases", ",", "a"}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", "\"\<----------------------------\>\"", "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", RowBox[{"\"\<Attempt: \>\"", ",", "attempt"}], "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", RowBox[{"\"\<Selected base: \>\"", ",", "a"}], "]"}], ";"}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{" ", "Euclidian", " ", "Algorithm", " "}], "*)"}], "\[IndentingNewLine]", "d", "=", "EuclideanGCD", RowBox[{"[", RowBox[{"a", ",", "num"}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", RowBox[{"\"\<GCD(a,N): \>\"", ",", "d"}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"1", "<", "d", "<", "num", ",", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", "\"\<Classical factor found!\>\"", "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", RowBox[{"num", ",", "\"\< = \>\"", ",", "d", ",", "\"\< * \>\"", ",", "num", "/", "d"}], "]"}], ";"}], "]"}], ";", "\[IndentingNewLine]", "Throw", RowBox[{"[", RowBox[{"Sort", RowBox[{"[", RowBox[{"{", RowBox[{"d", ",", "num", "/", "d"}], "}"}], "]"}]}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{" ", "Quantum", " ", "Period", " ", "finding"}], "*)"}], "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", "\"\<Beginning quantum period finding.\>\"", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "r", "=", "QuantumPeriodFindingFast", RowBox[{"[", RowBox[{"a", ",", "num", ",", "maxShots", ",", "verbose"}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"r", "===", "$Failed", ",", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", "\"\<Period recovery failed.\>\"", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "Continue", RowBox[{"[", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Verify", " ", "period"}], "*)"}], "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"PowerMod", RowBox[{"[", RowBox[{"a", ",", "r", ",", "num"}], "]"}], "!=", "1", ",", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", "\"\<Invalid recovered period.\>\"", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "Continue", RowBox[{"[", "]"}]}], "]"}], ";", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Reject", " ", "odd", " ", "periods"}], "*)"}], "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"OddQ", RowBox[{"[", "r", "]"}], ",", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", "\"\<Period is odd. Trying another base.\>\"", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "Continue", RowBox[{"[", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{" ", "Classiscal", " ", "Factor", " ", "extraction", " "}], "*)"}], "\[IndentingNewLine]", "x", "=", "PowerMod", RowBox[{"[", RowBox[{"a", ",", "r", "/", "2", ",", "num"}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", RowBox[{"\"\<Recovered period: \>\"", ",", "r"}], "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", RowBox[{"\"\<r/2 = \>\"", ",", "r", "/", "2"}], "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", RowBox[{"\"\<a^(r/2) mod N = \>\"", ",", "x"}], "]"}], ";"}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Reject", " ", "trivial", " ", "roots"}], "*)"}], "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"x", "==", "1", "||", "x", "==", "num", "-", "1", ",", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", "\"\<Trivial modular root.\>\"", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "Continue", RowBox[{"[", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Euclid's", " ", "algorithm"}], "*)"}], "\[IndentingNewLine]", "p", "=", "EuclideanGCD", RowBox[{"[", RowBox[{"x", "-", "1", ",", "num"}], "]"}], ";", "\[IndentingNewLine]", "q", "=", "EuclideanGCD", RowBox[{"[", RowBox[{"x", "+", "1", ",", "num"}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", RowBox[{"\"\<GCD(a^(r/2)-1,N) = \>\"", ",", "p"}], "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", RowBox[{"\"\<GCD(a^(r/2)+1,N) = \>\"", ",", "q"}], "]"}], ";"}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Select", " ", "a", " ", "nontrivial", " ", "divisor"}], "*)"}], "\[IndentingNewLine]", "d", "=", "Which", RowBox[{"[", RowBox[{"1", "<", "p", "<", "num", ",", "p", ",", "1", "<", "q", "<", "num", ",", "q", ",", "True", ",", "$Failed"}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"Successful", " ", "factorization"}], "*)"}], "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"d", "=!=", "$Failed", ",", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", "\"\<================================\>\"", "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", "\"\<FACTORIZATION SUCCESSFUL\>\"", "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", RowBox[{"num", ",", "\"\< = \>\"", ",", "d", ",", "\"\< * \>\"", ",", "num", "/", "d"}], "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", RowBox[{"\"\<Factors: \>\"", ",", "Sort", RowBox[{"[", RowBox[{"{", RowBox[{"d", ",", "num", "/", "d"}], "}"}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", "\"\<================================\>\"", "]"}], ";"}], "]"}], ";", "\[IndentingNewLine]", "Throw", RowBox[{"[", RowBox[{"Sort", RowBox[{"[", RowBox[{"{", RowBox[{"d", ",", "num", "/", "d"}], "}"}], "]"}]}], "]"}]}], "]"}], ",", RowBox[{"{", RowBox[{"attempt", ",", "1", ",", "maxAttempts"}], "}"}]}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"result", "=!=", "Null", ",", "Return", RowBox[{"[", "result", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", RowBox[{"(*", RowBox[{"No", " ", "successful", " ", "factorization"}], "*)"}], "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"verbose", ",", "Print", RowBox[{"[", "\"\<================================\>\"", "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", "\"\<Factorization unsuccessful.\>\"", "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", "\"\<Increase maxAttempts or maxShots.\>\"", "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", "\"\<================================\>\"", "]"}], ";"}], "]"}], ";", "\[IndentingNewLine]", "$Failed"}], "]"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", "ShorAlgorithm", RowBox[{"[", RowBox[{"num_", "/;", "!", "IntegerQ", RowBox[{"[", "num", "]"}], ",", "___"}], "]"}], ":=", RowBox[{"(", RowBox[{"Print", RowBox[{"[", "\"Invalid input: enter an integer N > 1.\"", "]"}], ";", "$Failed"}], ")"}], ";", "\[IndentingNewLine]", "\[IndentingNewLine]", "ShorFactorComplete", RowBox[{"[", RowBox[{"num_Integer", ",", "verbose_", ":", "False"}], "]"}], ":=", "Module", RowBox[{"[", RowBox[{RowBox[{"{", RowBox[{"split", ",", "parts"}], "}"}], ",", "If", RowBox[{"[", RowBox[{"num", "<", "2", ",", "Return", RowBox[{"[", RowBox[{"{", "}"}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "split", "=", "ShorAlgorithm", RowBox[{"[", RowBox[{"num", ",", "10", ",", "20", ",", "verbose"}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"split", "===", "$Failed", ",", "Return", RowBox[{"[", "$Failed", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"Length", RowBox[{"[", "split", "]"}], "==", "1", ",", "Return", RowBox[{"[", "split", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "parts", "=", "ShorFactorComplete", RowBox[{"[", RowBox[{"#", ",", "verbose"}], "]"}], "&", "/@", "split", ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"MemberQ", RowBox[{"[", RowBox[{"parts", ",", "$Failed"}], "]"}], ",", "Return", RowBox[{"[", "$Failed", "]"}]}], "]"}], ";", "\[IndentingNewLine]", "Sort", RowBox[{"[", RowBox[{"Flatten", RowBox[{"[", "parts", "]"}]}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "ShorFactorComplete", RowBox[{"[", RowBox[{"num_", "/;", "!", "IntegerQ", RowBox[{"[", "num", "]"}], ",", "___"}], "]"}], ":=", RowBox[{"(", RowBox[{"Print", RowBox[{"[", "\"Invalid input: enter an integer N > 1.\"", "]"}], ";", "$Failed"}], ")"}], ";", "\n"}]], "Input",ExpressionUUID->"dc767111-c3b8-42e6-b0ca-ee0780cbe546"],
+
+Cell["The Math in Dirac Notation", "Section"],
+
+Cell["This section walks through Shor's algorithm in Dirac notation, in the order: intuition, definitions, derivation, numerical example, interpretation. The symbols match the code above: num = N is the number to factor, a is the base, m counting qubits with Q = 2^m, n work qubits, k is the measured integer of the counting register, and r is the period. Evaluate every cell above first; the numerical example at the end is computed live from the code.", "Text"],
+
+Cell["1. Intuition", "Subsection"],
+
+Cell[TextData[{"Factoring is hard, but finding the period of a repeating sequence is something interference does well. Pick a base a and look at the sequence ", Cell[BoxData[FormBox[RowBox[{SuperscriptBox["a", "x"], RowBox[{" ", "mod", " ", "N"}]}], TraditionalForm]]], " for x = 0, 1, 2, ... It repeats with some period r. If r is even, ", Cell[BoxData[FormBox[RowBox[{SuperscriptBox["a", "r"], "-", "1", "=", RowBox[{"(", RowBox[{SuperscriptBox["a", RowBox[{"r", "/", "2"}]], "-", "1"}], ")"}], RowBox[{"(", RowBox[{SuperscriptBox["a", RowBox[{"r", "/", "2"}]], "+", "1"}], ")"}]}], TraditionalForm]]], " is a multiple of N, so N shares a factor with one of the two brackets, and Euclid's algorithm finds it."}], "Text"],
+
+Cell[TextData[{"The quantum computer evaluates ", Cell[BoxData[FormBox[RowBox[{SuperscriptBox["a", "x"], RowBox[{" ", "mod", " ", "N"}]}], TraditionalForm]]], " for every x at once (superposition). Because the values repeat every r steps, the counting register is left in a state that is periodic in x. The inverse quantum Fourier transform turns that periodicity into sharp peaks at multiples of Q/r, a measurement lands on a peak, and continued fractions read r off the peak."}], "Text"],
+
+Cell["2. Definitions", "Subsection"],
+
+Cell["Number to factor: odd N that is neither prime nor a prime power (ClassicalPreprocessing removes those cases). Base: a with 1 < a < N and gcd(a, N) = 1 (otherwise gcd(a, N) is already a factor).", "Text"],
+
+Cell["Order (period) of a modulo N:", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{"r", "=", "min", RowBox[{"{", RowBox[{"r", ">", "0", ":", " ", SuperscriptBox["a", "r"], "\[Congruent]", "1", " ", RowBox[{"(", "mod", " ", "N", ")"}]}], "}"}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Register sizes (RegisterSizes[num]): m counting qubits and n work qubits,", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{"m", "=", RowBox[{"\[LeftCeiling]", RowBox[{SubscriptBox["log", "2"], SuperscriptBox["N", "2"]}], "\[RightCeiling]"}], ",", "   ", "Q", "=", SuperscriptBox["2", "m"], ",", "   ", SuperscriptBox["N", "2"], "\[LessEqual]", "Q", "<", RowBox[{"2", SuperscriptBox["N", "2"]}], ",", "   ", "n", "=", RowBox[{"\[LeftCeiling]", RowBox[{SubscriptBox["log", "2"], "N"}], "\[RightCeiling]"}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Computational basis (big-endian, the same order KroneckerProduct uses; qubit 1 is the most significant bit):", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{RowBox[{"\[LeftBracketingBar]", "x", "\[RightAngleBracket]"}], "=", RowBox[{"\[LeftBracketingBar]", RowBox[{SubscriptBox["x", "1"], SubscriptBox["x", "2"], "\[Ellipsis]", SubscriptBox["x", "m"]}], "\[RightAngleBracket]"}], ",", "   ", "x", "=", RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"j", "=", "1"}], "m"], SubscriptBox["x", "j"], SuperscriptBox["2", RowBox[{"m", "-", "j"}]]}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Modular multiplication on the work register (ModularMultiplicationGate). It permutes the basis states, so it is unitary when gcd(a, N) = 1:", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{SubscriptBox["U", "a"], RowBox[{"\[LeftBracketingBar]", "y", "\[RightAngleBracket]"}], "=", RowBox[{"{", GridBox[{{RowBox[{"\[LeftBracketingBar]", RowBox[{"a", " ", "y", RowBox[{" ", "mod", " ", "N"}]}], "\[RightAngleBracket]"}], RowBox[{"0", "\[LessEqual]", "y", "<", "N"}]}, {RowBox[{"\[LeftBracketingBar]", "y", "\[RightAngleBracket]"}], RowBox[{"N", "\[LessEqual]", "y", "<", SuperscriptBox["2", "n"]}]}}]}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Quantum Fourier transform (QFTGate) and its inverse (InverseQFTGate):", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{"QFT", RowBox[{"\[LeftBracketingBar]", "x", "\[RightAngleBracket]"}], "=", FractionBox["1", SqrtBox["Q"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"k", "=", "0"}], RowBox[{"Q", "-", "1"}]], SuperscriptBox["\[ExponentialE]", RowBox[{"2", "\[Pi]", "\[ImaginaryI]", " ", "x", " ", "k", "/", "Q"}]], RowBox[{"\[LeftBracketingBar]", "k", "\[RightAngleBracket]"}]}], ",", "     ", SuperscriptBox["QFT", "\[Dagger]"], RowBox[{"\[LeftBracketingBar]", "x", "\[RightAngleBracket]"}], "=", FractionBox["1", SqrtBox["Q"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"k", "=", "0"}], RowBox[{"Q", "-", "1"}]], SuperscriptBox["\[ExponentialE]", RowBox[{"-", "2", "\[Pi]", "\[ImaginaryI]", " ", "x", " ", "k", "/", "Q"}]], RowBox[{"\[LeftBracketingBar]", "k", "\[RightAngleBracket]"}]}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["3. Derivation", "Subsection"],
+
+Cell["Step 0. Reduction of factoring to order finding.", "Subsubsection"],
+
+Cell[TextData[{"By definition of r, ", Cell[BoxData[FormBox[RowBox[{SuperscriptBox["a", "r"], "\[Congruent]", "1", RowBox[{"(", "mod", " ", "N", ")"}]}], TraditionalForm]]], ". If r is even we can split the left side as a difference of squares:"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{SuperscriptBox["a", "r"], "-", "1", "=", RowBox[{"(", RowBox[{SuperscriptBox["a", RowBox[{"r", "/", "2"}]], "-", "1"}], ")"}], RowBox[{"(", RowBox[{SuperscriptBox["a", RowBox[{"r", "/", "2"}]], "+", "1"}], ")"}], "\[Congruent]", "0", " ", RowBox[{"(", "mod", " ", "N", ")"}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[TextData[{"So N divides the product. N does not divide ", Cell[BoxData[FormBox[RowBox[{SuperscriptBox["a", RowBox[{"r", "/", "2"}]], "-", "1"}], TraditionalForm]]], " (that would mean ", Cell[BoxData[FormBox[RowBox[{SuperscriptBox["a", RowBox[{"r", "/", "2"}]], "\[Congruent]", "1"}], TraditionalForm]]], ", contradicting that r is the smallest such exponent), and if also ", Cell[BoxData[FormBox[RowBox[{SuperscriptBox["a", RowBox[{"r", "/", "2"}]], "\[NotCongruent]", "-", "1", " ", RowBox[{"(", "mod", " ", "N", ")"}]}], TraditionalForm]]], " then N does not divide the second factor either. A number that divides a product but neither factor must share a nontrivial factor with each one:"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{"1", "<", "gcd", RowBox[{"(", RowBox[{SuperscriptBox["a", RowBox[{"r", "/", "2"}]], "\[PlusMinus]", "1", ",", " ", "N"}], ")"}], "<", "N"}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Step 1. Initial state (InitializeModularRegister).", "Subsubsection"],
+
+Cell[BoxData[FormBox[RowBox[{RowBox[{"\[LeftBracketingBar]", SubscriptBox["\[Psi]", "0"], "\[RightAngleBracket]"}], "=", SuperscriptBox[RowBox[{"\[LeftBracketingBar]", "0", "\[RightAngleBracket]"}], RowBox[{"\[CircleTimes]", "m"}]], "\[CircleTimes]", RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Step 2. Hadamard on every counting qubit (UniformRegister, PrepareModularRegister).", "Subsubsection"],
+
+Cell[BoxData[FormBox[RowBox[{"H", RowBox[{"\[LeftBracketingBar]", "0", "\[RightAngleBracket]"}], "=", FractionBox[RowBox[{RowBox[{"\[LeftBracketingBar]", "0", "\[RightAngleBracket]"}], "+", RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}]}], SqrtBox["2"]]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[BoxData[FormBox[RowBox[{SuperscriptBox["H", RowBox[{"\[CircleTimes]", "m"}]], SuperscriptBox[RowBox[{"\[LeftBracketingBar]", "0", "\[RightAngleBracket]"}], RowBox[{"\[CircleTimes]", "m"}]], "=", UnderoverscriptBox["\[CircleTimes]", RowBox[{"j", "=", "1"}], "m"], FractionBox[RowBox[{RowBox[{"\[LeftBracketingBar]", "0", "\[RightAngleBracket]"}], "+", RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}]}], SqrtBox["2"]]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[TextData[{"Expanding the tensor product of m brackets picks either |0\[RightAngleBracket] or |1\[RightAngleBracket] from each one, i.e. every bit string exactly once, each with coefficient ", Cell[BoxData[FormBox[SuperscriptBox[RowBox[{"(", RowBox[{"1", "/", SqrtBox["2"]}], ")"}], "m"], TraditionalForm]]], ":"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{"=", FractionBox["1", SqrtBox[SuperscriptBox["2", "m"]]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{SubscriptBox["x", "1"], "=", "0"}], "1"], "\[Ellipsis]", RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{SubscriptBox["x", "m"], "=", "0"}], "1"], RowBox[{"\[LeftBracketingBar]", RowBox[{SubscriptBox["x", "1"], "\[Ellipsis]", SubscriptBox["x", "m"]}], "\[RightAngleBracket]"}]}]}], "=", FractionBox["1", SqrtBox["Q"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"x", "=", "0"}], RowBox[{"Q", "-", "1"}]], RowBox[{"\[LeftBracketingBar]", "x", "\[RightAngleBracket]"}]}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[BoxData[FormBox[RowBox[{RowBox[{"\[LeftBracketingBar]", SubscriptBox["\[Psi]", "1"], "\[RightAngleBracket]"}], "=", FractionBox["1", SqrtBox["Q"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"x", "=", "0"}], RowBox[{"Q", "-", "1"}]], RowBox[{"\[LeftBracketingBar]", "x", "\[RightAngleBracket]"}], RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}]}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Step 3. Modular exponentiation (ModularExponentiationGate).", "Subsubsection"],
+
+Cell[TextData[{"The gate acts as ", Cell[BoxData[FormBox[RowBox[{RowBox[{"\[LeftBracketingBar]", "x", "\[RightAngleBracket]"}], RowBox[{"\[LeftBracketingBar]", "y", "\[RightAngleBracket]"}], "\[LongRightArrow]", RowBox[{"\[LeftBracketingBar]", "x", "\[RightAngleBracket]"}], SuperscriptBox[SubscriptBox["U", "a"], "x"], RowBox[{"\[LeftBracketingBar]", "y", "\[RightAngleBracket]"}]}], TraditionalForm]]], ". Writing x in binary shows it is a product of one controlled gate per counting qubit, which is exactly how the code builds it:"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{SuperscriptBox[SubscriptBox["U", "a"], "x"], "=", SuperscriptBox[SubscriptBox["U", "a"], RowBox[{SubscriptBox["x", "1"], SuperscriptBox["2", RowBox[{"m", "-", "1"}]], "+", "\[Ellipsis]", "+", SubscriptBox["x", "m"], SuperscriptBox["2", "0"]}]], "=", RowBox[{UnderoverscriptBox["\[Product]", RowBox[{"j", "=", "1"}], "m"], SuperscriptBox[RowBox[{"(", RowBox[{SuperscriptBox[SubscriptBox["U", "a"], SuperscriptBox["2", RowBox[{"m", "-", "j"}]]]}], ")"}], SubscriptBox["x", "j"]]}], ",", "   ", SuperscriptBox[SubscriptBox["U", "a"], SuperscriptBox["2", RowBox[{"m", "-", "j"}]]], "=", SubscriptBox["U", RowBox[{SuperscriptBox["a", SuperscriptBox["2", RowBox[{"m", "-", "j"}]]], RowBox[{" ", "mod", " ", "N"}]}]]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[TextData[{"Applying ", Cell[BoxData[FormBox[SubscriptBox["U", "a"], TraditionalForm]]], " x times to |1\[RightAngleBracket] multiplies by a, x times: ", Cell[BoxData[FormBox[RowBox[{SuperscriptBox[SubscriptBox["U", "a"], "x"], RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}], "=", RowBox[{"\[LeftBracketingBar]", RowBox[{SuperscriptBox["a", "x"], RowBox[{" ", "mod", " ", "N"}]}], "\[RightAngleBracket]"}]}], TraditionalForm]]], ". By linearity,"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{RowBox[{"\[LeftBracketingBar]", SubscriptBox["\[Psi]", "2"], "\[RightAngleBracket]"}], "=", FractionBox["1", SqrtBox["Q"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"x", "=", "0"}], RowBox[{"Q", "-", "1"}]], RowBox[{"\[LeftBracketingBar]", "x", "\[RightAngleBracket]"}], RowBox[{"\[LeftBracketingBar]", RowBox[{SuperscriptBox["a", "x"], RowBox[{" ", "mod", " ", "N"}]}], "\[RightAngleBracket]"}]}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Step 4. Eigenstates of the modular multiplication.", "Subsubsection"],
+
+Cell[TextData[{"The work register only ever holds the r values ", Cell[BoxData[FormBox[RowBox[{RowBox[{"\[LeftBracketingBar]", RowBox[{SuperscriptBox["a", "0"], RowBox[{" ", "mod", " ", "N"}]}], "\[RightAngleBracket]"}], ",", RowBox[{"\[LeftBracketingBar]", RowBox[{SuperscriptBox["a", "1"], RowBox[{" ", "mod", " ", "N"}]}], "\[RightAngleBracket]"}], ",", "\[Ellipsis]", ",", RowBox[{"\[LeftBracketingBar]", RowBox[{SuperscriptBox["a", RowBox[{"r", "-", "1"}]], RowBox[{" ", "mod", " ", "N"}]}], "\[RightAngleBracket]"}]}], TraditionalForm]]], ". (The eigenstate sum index is j, so that k stays the measured integer.) For s = 0, 1, ..., r - 1 define"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "s"], "\[RightAngleBracket]"}], "=", FractionBox["1", SqrtBox["r"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"j", "=", "0"}], RowBox[{"r", "-", "1"}]], SuperscriptBox["\[ExponentialE]", RowBox[{"-", "2", "\[Pi]", "\[ImaginaryI]", " ", "s", " ", "j", "/", "r"}]], RowBox[{"\[LeftBracketingBar]", RowBox[{SuperscriptBox["a", "j"], RowBox[{" ", "mod", " ", "N"}]}], "\[RightAngleBracket]"}]}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[TextData[{"Apply ", Cell[BoxData[FormBox[SubscriptBox["U", "a"], TraditionalForm]]], ". It sends ", Cell[BoxData[FormBox[RowBox[{"\[LeftBracketingBar]", RowBox[{SuperscriptBox["a", "j"], RowBox[{" ", "mod", " ", "N"}]}], "\[RightAngleBracket]"}], TraditionalForm]]], " to ", Cell[BoxData[FormBox[RowBox[{"\[LeftBracketingBar]", RowBox[{SuperscriptBox["a", RowBox[{"j", "+", "1"}]], RowBox[{" ", "mod", " ", "N"}]}], "\[RightAngleBracket]"}], TraditionalForm]]], ":"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{SubscriptBox["U", "a"], RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "s"], "\[RightAngleBracket]"}], "=", FractionBox["1", SqrtBox["r"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"j", "=", "0"}], RowBox[{"r", "-", "1"}]], SuperscriptBox["\[ExponentialE]", RowBox[{"-", "2", "\[Pi]", "\[ImaginaryI]", " ", "s", " ", "j", "/", "r"}]], RowBox[{"\[LeftBracketingBar]", RowBox[{SuperscriptBox["a", RowBox[{"j", "+", "1"}]], RowBox[{" ", "mod", " ", "N"}]}], "\[RightAngleBracket]"}]}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Substitute l = j + 1 (so j = l - 1 and l runs from 1 to r):", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{"=", FractionBox["1", SqrtBox["r"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"l", "=", "1"}], "r"], SuperscriptBox["\[ExponentialE]", RowBox[{"-", "2", "\[Pi]", "\[ImaginaryI]", " ", "s", RowBox[{"(", RowBox[{"l", "-", "1"}], ")"}], "/", "r"}]], RowBox[{"\[LeftBracketingBar]", RowBox[{SuperscriptBox["a", "l"], RowBox[{" ", "mod", " ", "N"}]}], "\[RightAngleBracket]"}]}], "=", SuperscriptBox["\[ExponentialE]", RowBox[{"2", "\[Pi]", "\[ImaginaryI]", " ", "s", "/", "r"}]], FractionBox["1", SqrtBox["r"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"l", "=", "1"}], "r"], SuperscriptBox["\[ExponentialE]", RowBox[{"-", "2", "\[Pi]", "\[ImaginaryI]", " ", "s", " ", "l", "/", "r"}]], RowBox[{"\[LeftBracketingBar]", RowBox[{SuperscriptBox["a", "l"], RowBox[{" ", "mod", " ", "N"}]}], "\[RightAngleBracket]"}]}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[TextData[{"The l = r term is ", Cell[BoxData[FormBox[RowBox[{SuperscriptBox["\[ExponentialE]", RowBox[{"-", "2", "\[Pi]", "\[ImaginaryI]", " ", "s"}]], RowBox[{"\[LeftBracketingBar]", RowBox[{SuperscriptBox["a", "r"], RowBox[{" ", "mod", " ", "N"}]}], "\[RightAngleBracket]"}], "=", "1", "\[CenterDot]", RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}]}], TraditionalForm]]], ", which is exactly the missing l = 0 term ", Cell[BoxData[FormBox[RowBox[{SuperscriptBox["\[ExponentialE]", RowBox[{"0"}]], RowBox[{"\[LeftBracketingBar]", RowBox[{SuperscriptBox["a", "0"], RowBox[{" ", "mod", " ", "N"}]}], "\[RightAngleBracket]"}]}], TraditionalForm]]], ". So the sum over l = 1..r equals the sum over l = 0..r-1, which is ", Cell[BoxData[FormBox[RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "s"], "\[RightAngleBracket]"}], TraditionalForm]]], ":"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{SubscriptBox["U", "a"], RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "s"], "\[RightAngleBracket]"}], "=", SuperscriptBox["\[ExponentialE]", RowBox[{"2", "\[Pi]", "\[ImaginaryI]", " ", "s", "/", "r"}]], RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "s"], "\[RightAngleBracket]"}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Next, add up the eigenstates. Swap the order of the two finite sums:", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{FractionBox["1", SqrtBox["r"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"s", "=", "0"}], RowBox[{"r", "-", "1"}]], RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "s"], "\[RightAngleBracket]"}]}], "=", FractionBox["1", "r"], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"j", "=", "0"}], RowBox[{"r", "-", "1"}]], RowBox[{"(", RowBox[{RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"s", "=", "0"}], RowBox[{"r", "-", "1"}]], SuperscriptBox["\[ExponentialE]", RowBox[{"-", "2", "\[Pi]", "\[ImaginaryI]", " ", "s", " ", "j", "/", "r"}]]}]}], ")"}], RowBox[{"\[LeftBracketingBar]", RowBox[{SuperscriptBox["a", "j"], RowBox[{" ", "mod", " ", "N"}]}], "\[RightAngleBracket]"}]}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[TextData[{"The inner sum is a geometric series with ratio ", Cell[BoxData[FormBox[SuperscriptBox["\[ExponentialE]", RowBox[{"-", "2", "\[Pi]", "\[ImaginaryI]", " ", "j", "/", "r"}]], TraditionalForm]]], ":"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"s", "=", "0"}], RowBox[{"r", "-", "1"}]], SuperscriptBox["\[ExponentialE]", RowBox[{"-", "2", "\[Pi]", "\[ImaginaryI]", " ", "s", " ", "j", "/", "r"}]]}], "=", RowBox[{"{", GridBox[{{"r", RowBox[{"j", "=", "0"}]}, {RowBox[{FractionBox[RowBox[{"1", "-", SuperscriptBox["\[ExponentialE]", RowBox[{"-", "2", "\[Pi]", "\[ImaginaryI]", " ", "j"}]]}], RowBox[{"1", "-", SuperscriptBox["\[ExponentialE]", RowBox[{"-", "2", "\[Pi]", "\[ImaginaryI]", " ", "j", "/", "r"}]]}]], "=", "0"}], RowBox[{"0", "<", "j", "<", "r"}]}}]}], "=", "r", " ", SubscriptBox["\[Delta]", RowBox[{"j", "0"}]]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[TextData[{"(the numerator vanishes because ", Cell[BoxData[FormBox[RowBox[{SuperscriptBox["\[ExponentialE]", RowBox[{"-", "2", "\[Pi]", "\[ImaginaryI]", " ", "j"}]], "=", "1"}], TraditionalForm]]], " for integer j, while the denominator is nonzero for 0 < j < r). Only j = 0 survives:"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{FractionBox["1", SqrtBox["r"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"s", "=", "0"}], RowBox[{"r", "-", "1"}]], RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "s"], "\[RightAngleBracket]"}]}], "=", FractionBox["1", "r"], "\[CenterDot]", "r", "\[CenterDot]", RowBox[{"\[LeftBracketingBar]", RowBox[{SuperscriptBox["a", "0"], RowBox[{" ", "mod", " ", "N"}]}], "\[RightAngleBracket]"}], "=", RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Step 5. Phase kickback.", "Subsubsection"],
+
+Cell[TextData[{"Applying the eigenvalue equation x times gives ", Cell[BoxData[FormBox[RowBox[{SuperscriptBox[SubscriptBox["U", "a"], "x"], RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "s"], "\[RightAngleBracket]"}], "=", SuperscriptBox["\[ExponentialE]", RowBox[{"2", "\[Pi]", "\[ImaginaryI]", " ", "s", " ", "x", "/", "r"}]], RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "s"], "\[RightAngleBracket]"}]}], TraditionalForm]]], ". Replace |1\[RightAngleBracket] in Step 3 by its eigenstate expansion:"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{RowBox[{"\[LeftBracketingBar]", SubscriptBox["\[Psi]", "2"], "\[RightAngleBracket]"}], "=", FractionBox["1", SqrtBox["Q"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"x", "=", "0"}], RowBox[{"Q", "-", "1"}]], RowBox[{"\[LeftBracketingBar]", "x", "\[RightAngleBracket]"}], SuperscriptBox[SubscriptBox["U", "a"], "x"], RowBox[{"(", RowBox[{FractionBox["1", SqrtBox["r"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"s", "=", "0"}], RowBox[{"r", "-", "1"}]], RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "s"], "\[RightAngleBracket]"}]}]}], ")"}]}], "=", FractionBox["1", SqrtBox["r"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"s", "=", "0"}], RowBox[{"r", "-", "1"}]], RowBox[{"[", FractionBox["1", SqrtBox["Q"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"x", "=", "0"}], RowBox[{"Q", "-", "1"}]], SuperscriptBox["\[ExponentialE]", RowBox[{"2", "\[Pi]", "\[ImaginaryI]", " ", "x", " ", "s", "/", "r"}]], RowBox[{"\[LeftBracketingBar]", "x", "\[RightAngleBracket]"}]}], "]"}], "\[CircleTimes]", RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "s"], "\[RightAngleBracket]"}]}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["The phase moved from the work register onto the counting register. For each s the counting register now carries a plane wave with frequency s/r.", "Text"],
+
+Cell["Step 6. Inverse QFT on the counting register (ApplyRegisterInverseQFT).", "Subsubsection"],
+
+Cell[TextData[{"Use the definition of ", Cell[BoxData[FormBox[SuperscriptBox["QFT", "\[Dagger]"], TraditionalForm]]], " on each |x\[RightAngleBracket] and collect the coefficient of each |k\[RightAngleBracket]:"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{SuperscriptBox["QFT", "\[Dagger]"], FractionBox["1", SqrtBox["Q"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"x", "=", "0"}], RowBox[{"Q", "-", "1"}]], SuperscriptBox["\[ExponentialE]", RowBox[{"2", "\[Pi]", "\[ImaginaryI]", " ", "x", " ", "s", "/", "r"}]], RowBox[{"\[LeftBracketingBar]", "x", "\[RightAngleBracket]"}]}], "=", FractionBox["1", SqrtBox["Q"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"x", "=", "0"}], RowBox[{"Q", "-", "1"}]], SuperscriptBox["\[ExponentialE]", RowBox[{"2", "\[Pi]", "\[ImaginaryI]", " ", "x", " ", "s", "/", "r"}]], FractionBox["1", SqrtBox["Q"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"k", "=", "0"}], RowBox[{"Q", "-", "1"}]], SuperscriptBox["\[ExponentialE]", RowBox[{"-", "2", "\[Pi]", "\[ImaginaryI]", " ", "x", " ", "k", "/", "Q"}]], RowBox[{"\[LeftBracketingBar]", "k", "\[RightAngleBracket]"}]}]}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[BoxData[FormBox[RowBox[{"=", RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"k", "=", "0"}], RowBox[{"Q", "-", "1"}]], SubscriptBox["\[Alpha]", "s"], RowBox[{"(", RowBox[{"k"}], ")"}], RowBox[{"\[LeftBracketingBar]", "k", "\[RightAngleBracket]"}]}], ",", "     ", SubscriptBox["\[Alpha]", "s"], RowBox[{"(", RowBox[{"k"}], ")"}], "=", FractionBox["1", "Q"], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"x", "=", "0"}], RowBox[{"Q", "-", "1"}]], SuperscriptBox["\[ExponentialE]", RowBox[{"2", "\[Pi]", "\[ImaginaryI]", " ", "x", " ", "\[Theta]"}]]}], ",", "   ", "\[Theta]", "=", FractionBox["s", "r"], "-", FractionBox["k", "Q"]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[BoxData[FormBox[RowBox[{RowBox[{"\[LeftBracketingBar]", SubscriptBox["\[Psi]", "3"], "\[RightAngleBracket]"}], "=", FractionBox["1", SqrtBox["r"]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"s", "=", "0"}], RowBox[{"r", "-", "1"}]], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"k", "=", "0"}], RowBox[{"Q", "-", "1"}]], SubscriptBox["\[Alpha]", "s"], RowBox[{"(", RowBox[{"k"}], ")"}], RowBox[{"\[LeftBracketingBar]", "k", "\[RightAngleBracket]"}], "\[CircleTimes]", RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "s"], "\[RightAngleBracket]"}]}]}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[TextData[{"If ", Cell[BoxData[FormBox[\[Theta], TraditionalForm]]], " is an integer, every term is 1 and ", Cell[BoxData[FormBox[RowBox[{SubscriptBox["\[Alpha]", "s"], "=", "Q", "/", "Q", "=", "1"}], TraditionalForm]]], ". Otherwise the sum is geometric with ratio ", Cell[BoxData[FormBox[SuperscriptBox["\[ExponentialE]", RowBox[{"2", "\[Pi]", "\[ImaginaryI]", " ", "\[Theta]"}]], TraditionalForm]]], ":"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{SubscriptBox["\[Alpha]", "s"], RowBox[{"(", RowBox[{"k"}], ")"}], "=", FractionBox["1", "Q"], FractionBox[RowBox[{"1", "-", SuperscriptBox["\[ExponentialE]", RowBox[{"2", "\[Pi]", "\[ImaginaryI]", " ", "Q", " ", "\[Theta]"}]]}], RowBox[{"1", "-", SuperscriptBox["\[ExponentialE]", RowBox[{"2", "\[Pi]", "\[ImaginaryI]", " ", "\[Theta]"}]]}]]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[TextData[{"Using ", Cell[BoxData[FormBox[RowBox[{"|", "1", "-", SuperscriptBox["\[ExponentialE]", RowBox[{"\[ImaginaryI]", " ", "\[Phi]"}]], "|", "=", "2", "|", "sin", RowBox[{"(", RowBox[{"\[Phi]", "/", "2"}], ")"}], "|"}], TraditionalForm]]], " for the numerator and the denominator:"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{SuperscriptBox[RowBox[{"|", SubscriptBox["\[Alpha]", "s"], RowBox[{"(", RowBox[{"k"}], ")"}], "|"}], "2"], "=", FractionBox[RowBox[{SuperscriptBox["sin", "2"], RowBox[{"(", RowBox[{"\[Pi]", " ", "Q", " ", "\[Theta]"}], ")"}]}], RowBox[{SuperscriptBox["Q", "2"], SuperscriptBox["sin", "2"], RowBox[{"(", RowBox[{"\[Pi]", " ", "\[Theta]"}], ")"}]}]]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Step 7. Measuring the counting register (CountingRegisterProbabilities, MeasureCountingRegister).", "Subsubsection"],
+
+Cell["Project onto |k\[RightAngleBracket]. The |u_s\[RightAngleBracket] are orthonormal, so the cross terms between different s vanish:", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{"P", RowBox[{"(", RowBox[{"k"}], ")"}], "=", SuperscriptBox[RowBox[{"\[DoubleVerticalBar]", RowBox[{"(", RowBox[{RowBox[{"\[LeftAngleBracket]", "k", "\[RightBracketingBar]"}], "\[CircleTimes]", "I"}], ")"}], RowBox[{"\[LeftBracketingBar]", SubscriptBox["\[Psi]", "3"], "\[RightAngleBracket]"}], "\[DoubleVerticalBar]"}], "2"], "=", FractionBox["1", "r"], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"s", "=", "0"}], RowBox[{"r", "-", "1"}]], SuperscriptBox[RowBox[{"|", SubscriptBox["\[Alpha]", "s"], RowBox[{"(", RowBox[{"k"}], ")"}], "|"}], "2"]}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[TextData[{"Case r divides Q: the k with ", Cell[BoxData[FormBox[RowBox[{"\[Theta]", "=", "0"}], TraditionalForm]]], " are exactly k = sQ/r, so P(k) = 1/r on those r values and 0 everywhere else. General case: let ", Cell[BoxData[FormBox[SubscriptBox["k", "s"], TraditionalForm]]], " be the integer nearest to sQ/r, so ", Cell[BoxData[FormBox[RowBox[{"|", "\[Theta]", "|", "\[LessEqual]", "1", "/", RowBox[{"(", RowBox[{"2", "Q"}], ")"}]}], TraditionalForm]]], ". Since ", Cell[BoxData[FormBox[RowBox[{"sin", "\[ThinSpace]", "y", "\[GreaterEqual]", "2", "y", "/", "\[Pi]"}], TraditionalForm]]], " for 0 \[LessEqual] y \[LessEqual] \[Pi]/2 and ", Cell[BoxData[FormBox[RowBox[{"|", "sin", "\[ThinSpace]", "y", "|", "\[LessEqual]", "|", "y", "|"}], TraditionalForm]]], ","}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{SuperscriptBox[RowBox[{"|", SubscriptBox["\[Alpha]", "s"], RowBox[{"(", RowBox[{SubscriptBox["k", "s"]}], ")"}], "|"}], "2"], "\[GreaterEqual]", FractionBox[SuperscriptBox[RowBox[{"(", RowBox[{"2", "Q", "|", "\[Theta]", "|"}], ")"}], "2"], RowBox[{SuperscriptBox["Q", "2"], SuperscriptBox[RowBox[{"(", RowBox[{"\[Pi]", "|", "\[Theta]", "|"}], ")"}], "2"]}]], "=", FractionBox["4", SuperscriptBox["\[Pi]", "2"]], "   ", "\[DoubleLongRightArrow]", "   ", "P", RowBox[{"(", RowBox[{SubscriptBox["k", "s"]}], ")"}], "\[GreaterEqual]", FractionBox["4", RowBox[{SuperscriptBox["\[Pi]", "2"], "r"}]]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[TextData[{"So the r peaks together carry probability at least ", Cell[BoxData[FormBox[RowBox[{"4", "/", SuperscriptBox["\[Pi]", "2"], "\[TildeTilde]", "0.405"}], TraditionalForm]]], ", and each shot lands near some sQ/r."}], "Text"],
+
+Cell["Step 8. Continued fractions (PeriodCandidates, RecoverPeriod, RecoverPeriodMultiple).", "Subsubsection"],
+
+Cell[BoxData[FormBox[RowBox[{"|", FractionBox["k", "Q"], "-", FractionBox["s", "r"], "|", "\[LessEqual]", FractionBox["1", RowBox[{"2", "Q"}]], "\[LessEqual]", FractionBox["1", RowBox[{"2", SuperscriptBox["N", "2"]}]], "<", FractionBox["1", RowBox[{"2", SuperscriptBox["r", "2"]}]]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[TextData[{"Legendre's theorem: any fraction s/r within ", Cell[BoxData[FormBox[RowBox[{"1", "/", RowBox[{"(", RowBox[{"2", SuperscriptBox["r", "2"]}], ")"}]}], TraditionalForm]]], " of k/Q is one of the convergents of k/Q. So the denominators of Convergents[k/Q] contain ", Cell[BoxData[FormBox[RowBox[{"r", "/", "gcd", RowBox[{"(", RowBox[{"s", ",", "r"}], ")"}]}], TraditionalForm]]], ". If gcd(s, r) > 1 that is only a divisor of r, which is why the code takes the LCM of candidates from several shots and checks ", Cell[BoxData[FormBox[RowBox[{SuperscriptBox["a", "r"], "\[Congruent]", "1"}], TraditionalForm]]], " (ValidPeriodQ), then ReducePeriod strips extra factors to get the minimal r."}], "Text"],
+
+Cell["Step 9. Factors from the period (FactorsFromPeriod).", "Subsubsection"],
+
+Cell[BoxData[FormBox[RowBox[{"x", "=", SuperscriptBox["a", RowBox[{"r", "/", "2"}]], RowBox[{" ", "mod", " ", "N"}], ",", "     ", "p", "=", "gcd", RowBox[{"(", RowBox[{"x", "-", "1", ",", " ", "N"}], ")"}], ",", "     ", "q", "=", "gcd", RowBox[{"(", RowBox[{"x", "+", "1", ",", " ", "N"}], ")"}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["By Step 0, if r is even and x \[NotEqual] N - 1, p and q are nontrivial divisors of N (and p q = N); the code returns them sorted. If r is odd or x = N - 1, that base gives no factor, so ShorAlgorithm picks another a and repeats.", "Text"],
+
+Cell["4. Numerical example: N = 15, a = 7", "Subsection"],
+
+Cell["Powers of 7 modulo 15:", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{SuperscriptBox["7", "0"], "\[Congruent]", "1", ",", "  ", SuperscriptBox["7", "1"], "\[Congruent]", "7", ",", "  ", SuperscriptBox["7", "2"], "=", "49", "\[Congruent]", "4", ",", "  ", SuperscriptBox["7", "3"], "\[Congruent]", "4", "\[CenterDot]", "7", "=", "28", "\[Congruent]", "13", ",", "  ", SuperscriptBox["7", "4"], "\[Congruent]", "13", "\[CenterDot]", "7", "=", "91", "\[Congruent]", "1", " ", RowBox[{"(", "mod", " ", "15", ")"}], "   ", "\[DoubleLongRightArrow]", "   ", "r", "=", "4"}], TraditionalForm]], "DisplayFormula"],
+
+Cell[TextData[{"Register sizes: ", Cell[BoxData[FormBox[RowBox[{"m", "=", RowBox[{"\[LeftCeiling]", RowBox[{SubscriptBox["log", "2"], "225"}], "\[RightCeiling]"}], "=", "8"}], TraditionalForm]]], ", Q = 256, ", Cell[BoxData[FormBox[RowBox[{"n", "=", RowBox[{"\[LeftCeiling]", RowBox[{SubscriptBox["log", "2"], "15"}], "\[RightCeiling]"}], "=", "4"}], TraditionalForm]]], " (12 qubits). After modular exponentiation, group the x by the value of 7^x mod 15:"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{RowBox[{"\[LeftBracketingBar]", SubscriptBox["\[Psi]", "2"], "\[RightAngleBracket]"}], "=", FractionBox["1", "16"], RowBox[{"[", RowBox[{"(", RowBox[{RowBox[{"\[LeftBracketingBar]", "0", "\[RightAngleBracket]"}], "+", RowBox[{"\[LeftBracketingBar]", "4", "\[RightAngleBracket]"}], "+", "\[Ellipsis]", "+", RowBox[{"\[LeftBracketingBar]", "252", "\[RightAngleBracket]"}]}], ")"}], RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}], "+", RowBox[{"(", RowBox[{RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}], "+", RowBox[{"\[LeftBracketingBar]", "5", "\[RightAngleBracket]"}], "+", "\[Ellipsis]", "+", RowBox[{"\[LeftBracketingBar]", "253", "\[RightAngleBracket]"}]}], ")"}], RowBox[{"\[LeftBracketingBar]", "7", "\[RightAngleBracket]"}], "+", RowBox[{"(", RowBox[{RowBox[{"\[LeftBracketingBar]", "2", "\[RightAngleBracket]"}], "+", RowBox[{"\[LeftBracketingBar]", "6", "\[RightAngleBracket]"}], "+", "\[Ellipsis]", "+", RowBox[{"\[LeftBracketingBar]", "254", "\[RightAngleBracket]"}]}], ")"}], RowBox[{"\[LeftBracketingBar]", "4", "\[RightAngleBracket]"}], "+", RowBox[{"(", RowBox[{RowBox[{"\[LeftBracketingBar]", "3", "\[RightAngleBracket]"}], "+", RowBox[{"\[LeftBracketingBar]", "7", "\[RightAngleBracket]"}], "+", "\[Ellipsis]", "+", RowBox[{"\[LeftBracketingBar]", "255", "\[RightAngleBracket]"}]}], ")"}], RowBox[{"\[LeftBracketingBar]", "13", "\[RightAngleBracket]"}], "]"}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[TextData[{"Eigenstates (r = 4, so the phases ", Cell[BoxData[FormBox[SuperscriptBox["\[ExponentialE]", RowBox[{"-", "2", "\[Pi]", "\[ImaginaryI]", " ", "s", " ", "j", "/", "4"}]], TraditionalForm]]], " are powers of -i):"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "0"], "\[RightAngleBracket]"}], "=", FractionBox["1", "2"], RowBox[{"(", RowBox[{RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}], "+", RowBox[{"\[LeftBracketingBar]", "7", "\[RightAngleBracket]"}], "+", RowBox[{"\[LeftBracketingBar]", "4", "\[RightAngleBracket]"}], "+", RowBox[{"\[LeftBracketingBar]", "13", "\[RightAngleBracket]"}]}], ")"}], ",", "   ", RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "1"], "\[RightAngleBracket]"}], "=", FractionBox["1", "2"], RowBox[{"(", RowBox[{RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}], "-", "\[ImaginaryI]", RowBox[{"\[LeftBracketingBar]", "7", "\[RightAngleBracket]"}], "-", RowBox[{"\[LeftBracketingBar]", "4", "\[RightAngleBracket]"}], "+", "\[ImaginaryI]", RowBox[{"\[LeftBracketingBar]", "13", "\[RightAngleBracket]"}]}], ")"}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[BoxData[FormBox[RowBox[{RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "2"], "\[RightAngleBracket]"}], "=", FractionBox["1", "2"], RowBox[{"(", RowBox[{RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}], "-", RowBox[{"\[LeftBracketingBar]", "7", "\[RightAngleBracket]"}], "+", RowBox[{"\[LeftBracketingBar]", "4", "\[RightAngleBracket]"}], "-", RowBox[{"\[LeftBracketingBar]", "13", "\[RightAngleBracket]"}]}], ")"}], ",", "   ", RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "3"], "\[RightAngleBracket]"}], "=", FractionBox["1", "2"], RowBox[{"(", RowBox[{RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}], "+", "\[ImaginaryI]", RowBox[{"\[LeftBracketingBar]", "7", "\[RightAngleBracket]"}], "-", RowBox[{"\[LeftBracketingBar]", "4", "\[RightAngleBracket]"}], "-", "\[ImaginaryI]", RowBox[{"\[LeftBracketingBar]", "13", "\[RightAngleBracket]"}]}], ")"}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Check the eigenvalue for s = 1 (U_7 sends 1\[Rule]7, 7\[Rule]4, 4\[Rule]13, 13\[Rule]1):", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{SubscriptBox["U", "7"], RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "1"], "\[RightAngleBracket]"}], "=", FractionBox["1", "2"], RowBox[{"(", RowBox[{RowBox[{"\[LeftBracketingBar]", "7", "\[RightAngleBracket]"}], "-", "\[ImaginaryI]", RowBox[{"\[LeftBracketingBar]", "4", "\[RightAngleBracket]"}], "-", RowBox[{"\[LeftBracketingBar]", "13", "\[RightAngleBracket]"}], "+", "\[ImaginaryI]", RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}]}], ")"}], "=", "\[ImaginaryI]", "\[CenterDot]", FractionBox["1", "2"], RowBox[{"(", RowBox[{RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}], "-", "\[ImaginaryI]", RowBox[{"\[LeftBracketingBar]", "7", "\[RightAngleBracket]"}], "-", RowBox[{"\[LeftBracketingBar]", "4", "\[RightAngleBracket]"}], "+", "\[ImaginaryI]", RowBox[{"\[LeftBracketingBar]", "13", "\[RightAngleBracket]"}]}], ")"}], "=", SuperscriptBox["\[ExponentialE]", RowBox[{"2", "\[Pi]", "\[ImaginaryI]", "/", "4"}]], RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "1"], "\[RightAngleBracket]"}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Check the expansion of |1\[RightAngleBracket]: the coefficients of |7\[RightAngleBracket], |4\[RightAngleBracket], |13\[RightAngleBracket] cancel across s:", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{FractionBox["1", "2"], RowBox[{UnderoverscriptBox["\[Sum]", RowBox[{"s", "=", "0"}], "3"], RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "s"], "\[RightAngleBracket]"}]}], "=", FractionBox["1", "4"], RowBox[{"[", "4", RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}], "+", RowBox[{"(", RowBox[{"1", "-", "\[ImaginaryI]", "-", "1", "+", "\[ImaginaryI]"}], ")"}], RowBox[{"\[LeftBracketingBar]", "7", "\[RightAngleBracket]"}], "+", RowBox[{"(", RowBox[{"1", "-", "1", "+", "1", "-", "1"}], ")"}], RowBox[{"\[LeftBracketingBar]", "4", "\[RightAngleBracket]"}], "+", RowBox[{"(", RowBox[{"1", "+", "\[ImaginaryI]", "-", "1", "-", "\[ImaginaryI]"}], ")"}], RowBox[{"\[LeftBracketingBar]", "13", "\[RightAngleBracket]"}], "]"}], "=", RowBox[{"\[LeftBracketingBar]", "1", "\[RightAngleBracket]"}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell[TextData[{"Since 4 divides 256, every ", Cell[BoxData[FormBox[\[Theta], TraditionalForm]]], " at k = 64s is exactly 0, so the inverse QFT gives four perfect peaks:"}], "Text"],
+
+Cell[BoxData[FormBox[RowBox[{RowBox[{"\[LeftBracketingBar]", SubscriptBox["\[Psi]", "3"], "\[RightAngleBracket]"}], "=", FractionBox["1", "2"], RowBox[{"(", RowBox[{RowBox[{"\[LeftBracketingBar]", "0", "\[RightAngleBracket]"}], RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "0"], "\[RightAngleBracket]"}], "+", RowBox[{"\[LeftBracketingBar]", "64", "\[RightAngleBracket]"}], RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "1"], "\[RightAngleBracket]"}], "+", RowBox[{"\[LeftBracketingBar]", "128", "\[RightAngleBracket]"}], RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "2"], "\[RightAngleBracket]"}], "+", RowBox[{"\[LeftBracketingBar]", "192", "\[RightAngleBracket]"}], RowBox[{"\[LeftBracketingBar]", SubscriptBox["u", "3"], "\[RightAngleBracket]"}]}], ")"}], ",", "     ", "P", RowBox[{"(", RowBox[{"k"}], ")"}], "=", FractionBox["1", "4"], "  for  ", "k", "\[Element]", RowBox[{"{", "0", ",", "64", ",", "128", ",", "192", "}"}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Continued fractions on each outcome: 64/256 = 1/4 gives r = 4. 192/256 = 3/4 = [0; 1, 3], convergents 0, 1, 3/4, gives r = 4. 128/256 = 1/2 gives only the candidate 2, and 7^2 \[Congruent] 4 \[NotEqual] 1, so that shot fails (gcd(s, r) = 2). k = 0 gives no information. So each shot succeeds with probability 1/2.", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{"x", "=", SuperscriptBox["7", "2"], RowBox[{" ", "mod", " ", "15"}], "=", "4", ",", "   ", "gcd", RowBox[{"(", RowBox[{"3", ",", " ", "15"}], ")"}], "=", "3", ",", "   ", "gcd", RowBox[{"(", RowBox[{"5", ",", " ", "15"}], ")"}], "=", "5", "   ", "\[DoubleLongRightArrow]", "   ", "15", "=", "3", "\[Times]", "5"}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Live version. Change nExample and aExample and re-evaluate. Keep nExample small (up to about 35, i.e. 17 qubits) here, because this cell builds the full gate matrix; ShorAlgorithm below uses the fast simulator and handles larger N.", "Text"],
+
+Cell[BoxData[RowBox[{"nExample", "=", "15", ";", "\[IndentingNewLine]", "aExample", "=", "7", ";", "\[IndentingNewLine]", RowBox[{"{", RowBox[{"mEx", ",", "nEx"}], "}"}], "=", "RegisterSizes", RowBox[{"[", "nExample", "]"}]}]], "Input"],
+
+Cell[BoxData[RowBox[{"rEx", "=", "MultiplicativeOrder", RowBox[{"[", RowBox[{"aExample", ",", "nExample"}], "]"}], "\[IndentingNewLine]", "TableForm", RowBox[{"[", RowBox[{"Table", RowBox[{"[", RowBox[{RowBox[{"{", RowBox[{"x", ",", "PowerMod", RowBox[{"[", RowBox[{"aExample", ",", "x", ",", "nExample"}], "]"}]}], "}"}], ",", RowBox[{"{", RowBox[{"x", ",", "0", ",", "rEx"}], "}"}]}], "]"}], ",", "TableHeadings", "->", RowBox[{"{", RowBox[{"None", ",", RowBox[{"{", RowBox[{"\"x\"", ",", "\"a^x mod N\""}], "}"}]}], "}"}]}], "]"}]}]], "Input"],
+
+Cell[BoxData[RowBox[{"psi2Ex", "=", "N", RowBox[{"[", RowBox[{"ModularExponentiationRegister", RowBox[{"[", RowBox[{"aExample", ",", "nExample", ",", "mEx", ",", "nEx"}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "termsEx", "=", "Select", RowBox[{"[", RowBox[{"Transpose", RowBox[{"[", RowBox[{"{", RowBox[{"Range", RowBox[{"[", RowBox[{"0", ",", "Length", RowBox[{"[", "psi2Ex", "]"}], "-", "1"}], "]"}], ",", "psi2Ex"}], "}"}], "]"}], ",", "Abs", RowBox[{"[", RowBox[{"#", RowBox[{"[", RowBox[{"[", "2", "]"}], "]"}]}], "]"}], ">", "10", "^", "-", "9", "&"}], "]"}], ";", "\[IndentingNewLine]", "Row", RowBox[{"[", RowBox[{"Append", RowBox[{"[", RowBox[{"Riffle", RowBox[{"[", RowBox[{"Row", RowBox[{"[", RowBox[{"{", RowBox[{"NumberForm", RowBox[{"[", RowBox[{"Chop", RowBox[{"[", RowBox[{"#", RowBox[{"[", RowBox[{"[", "2", "]"}], "]"}]}], "]"}], ",", "4"}], "]"}], ",", "\" \[LeftBracketingBar]\"", ",", "Quotient", RowBox[{"[", RowBox[{"#", RowBox[{"[", RowBox[{"[", "1", "]"}], "]"}], ",", "2", "^", "nEx"}], "]"}], ",", "\"\[RightAngleBracket]\[LeftBracketingBar]\"", ",", "Mod", RowBox[{"[", RowBox[{"#", RowBox[{"[", RowBox[{"[", "1", "]"}], "]"}], ",", "2", "^", "nEx"}], "]"}], ",", "\"\[RightAngleBracket]\""}], "}"}], "]"}], "&", "/@", "Take", RowBox[{"[", RowBox[{"termsEx", ",", "UpTo", RowBox[{"[", "8", "]"}]}], "]"}], ",", "\" + \""}], "]"}], ",", "\" + \[Ellipsis]\""}], "]"}]}], "]"}]}]], "Input"],
+
+Cell[BoxData[RowBox[{"uEx", RowBox[{"[", "s_", "]"}], ":=", "1", "/", "Sqrt", RowBox[{"[", "rEx", "]"}], " ", "Sum", RowBox[{"[", RowBox[{"Exp", RowBox[{"[", RowBox[{"-", "2", " ", "Pi", " ", "I", " ", "s", " ", "j", "/", "rEx"}], "]"}], " ", "IntegerKet", RowBox[{"[", RowBox[{"PowerMod", RowBox[{"[", RowBox[{"aExample", ",", "j", ",", "nExample"}], "]"}], ",", "nEx"}], "]"}], ",", RowBox[{"{", RowBox[{"j", ",", "0", ",", "rEx", "-", "1"}], "}"}]}], "]"}], ";", "\[IndentingNewLine]", "Table", RowBox[{"[", RowBox[{"Simplify", RowBox[{"[", RowBox[{"Normal", RowBox[{"[", RowBox[{"ModularMultiplicationGate", RowBox[{"[", RowBox[{"aExample", ",", "nExample", ",", "nEx"}], "]"}], ".", "uEx", RowBox[{"[", "s", "]"}]}], "]"}], "==", "Exp", RowBox[{"[", RowBox[{"2", " ", "Pi", " ", "I", " ", "s", "/", "rEx"}], "]"}], " ", "uEx", RowBox[{"[", "s", "]"}]}], "]"}], ",", RowBox[{"{", RowBox[{"s", ",", "0", ",", "rEx", "-", "1"}], "}"}]}], "]"}], "\[IndentingNewLine]", "Simplify", RowBox[{"[", RowBox[{"Sum", RowBox[{"[", RowBox[{"uEx", RowBox[{"[", "s", "]"}], ",", RowBox[{"{", RowBox[{"s", ",", "0", ",", "rEx", "-", "1"}], "}"}]}], "]"}], "/", "Sqrt", RowBox[{"[", "rEx", "]"}], "==", "IntegerKet", RowBox[{"[", RowBox[{"1", ",", "nEx"}], "]"}]}], "]"}]}]], "Input"],
+
+Cell[BoxData[RowBox[{"psi3Ex", "=", "ApplyRegisterInverseQFT", RowBox[{"[", RowBox[{"psi2Ex", ",", "mEx", ",", "nEx"}], "]"}], ";", "\[IndentingNewLine]", "probsEx", "=", "CountingRegisterProbabilities", RowBox[{"[", RowBox[{"psi3Ex", ",", "mEx", ",", "nEx"}], "]"}], ";", "\[IndentingNewLine]", "ListPlot", RowBox[{"[", RowBox[{"probsEx", ",", "DataRange", "->", RowBox[{"{", RowBox[{"0", ",", "2", "^", "mEx", "-", "1"}], "}"}], ",", "Filling", "->", "Axis", ",", "PlotRange", "->", "All", ",", "AxesLabel", "->", RowBox[{"{", RowBox[{"\"k\"", ",", "\"P(k)\""}], "}"}]}], "]"}]}]], "Input"],
+
+Cell[BoxData[RowBox[{"peaksEx", "=", "Select", RowBox[{"[", RowBox[{"Range", RowBox[{"[", RowBox[{"0", ",", "2", "^", "mEx", "-", "1"}], "]"}], ",", "probsEx", RowBox[{"[", RowBox[{"[", RowBox[{"#", "+", "1"}], "]"}], "]"}], ">", "0.01", "&"}], "]"}], ";", "\[IndentingNewLine]", "TableForm", RowBox[{"[", RowBox[{RowBox[{"{", RowBox[{"#", ",", "NumberForm", RowBox[{"[", RowBox[{"probsEx", RowBox[{"[", RowBox[{"[", RowBox[{"#", "+", "1"}], "]"}], "]"}], ",", "4"}], "]"}], ",", "#", "/", "2", "^", "mEx", ",", "Convergents", RowBox[{"[", RowBox[{"#", "/", "2", "^", "mEx"}], "]"}], ",", "PeriodCandidates", RowBox[{"[", RowBox[{"#", ",", "mEx", ",", "nExample"}], "]"}], ",", "RecoverPeriod", RowBox[{"[", RowBox[{"#", ",", "mEx", ",", "aExample", ",", "nExample"}], "]"}]}], "}"}], "&", "/@", "peaksEx", ",", "TableHeadings", "->", RowBox[{"{", RowBox[{"None", ",", RowBox[{"{", RowBox[{"\"k\"", ",", "\"P(k)\"", ",", "\"k/Q\"", ",", "\"convergents\"", ",", "\"candidates\"", ",", "\"recovered r\""}], "}"}]}], "}"}]}], "]"}]}]], "Input"],
+
+Cell[BoxData[RowBox[{"kEx", "=", "MeasureCountingRegister", RowBox[{"[", RowBox[{"psi3Ex", ",", "mEx", ",", "nEx"}], "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", RowBox[{"\"Measured k = \"", ",", "kEx", ",", "\", recovered period = \"", ",", "RecoverPeriod", RowBox[{"[", RowBox[{"kEx", ",", "mEx", ",", "aExample", ",", "nExample"}], "]"}]}], "]"}], ";", "\[IndentingNewLine]", "If", RowBox[{"[", RowBox[{"EvenQ", RowBox[{"[", "rEx", "]"}], ",", "xEx", "=", "PowerMod", RowBox[{"[", RowBox[{"aExample", ",", "rEx", "/", "2", ",", "nExample"}], "]"}], ";", "\[IndentingNewLine]", "Print", RowBox[{"[", RowBox[{"\"x = a^(r/2) mod N = \"", ",", "xEx"}], "]"}], ";", "\[IndentingNewLine]", "EuclideanGCDSteps", RowBox[{"[", RowBox[{"xEx", "-", "1", ",", "nExample"}], "]"}], ";", "\[IndentingNewLine]", "EuclideanGCDSteps", RowBox[{"[", RowBox[{"xEx", "+", "1", ",", "nExample"}], "]"}], ";", "\[IndentingNewLine]", "FactorsFromPeriod", RowBox[{"[", RowBox[{"aExample", ",", "nExample", ",", "rEx"}], "]"}], ",", "Print", RowBox[{"[", "\"rEx is odd: aExample gives no factor, choose another aExample.\"", "]"}]}], "]"}]}]], "Input"],
+
+Cell["Full algorithm on any integer (random base, fast simulator, classical preprocessing for even numbers, primes and prime powers). Non-integers, N < 2, and N too large for $ShorMaxQubits return $Failed with a message. ShorFactorComplete splits recursively down to primes.", "Text"],
+
+Cell[BoxData[RowBox[{"ShorAlgorithm", RowBox[{"[", "nExample", "]"}], "\[IndentingNewLine]", "ShorFactorComplete", RowBox[{"[", "nExample", "]"}]}]], "Input"],
+
+Cell["5. Interpretation", "Subsection"],
+
+Cell["The quantum part does exactly one job: it finds r. Everything before (choosing a, gcd checks) and after (continued fractions, gcd) is classical, and the code mirrors that split.", "Text"],
+
+Cell["The speedup comes from interference. Modular exponentiation writes every value of a^x mod N at once, but measuring that state directly would only give one random x. Phase kickback turns the period into phases e^(2\[Pi]i x s/r) on the counting register, and the inverse QFT makes those phases cancel everywhere except near multiples of Q/r.", "Text"],
+
+Cell["The work register is never measured. Its job is to entangle with the counting register; the eigenstates |u_s\[RightAngleBracket] are orthogonal, so each s contributes its own peak without cross terms.", "Text"],
+
+Cell["Choosing Q \[GreaterEqual] N^2 is what makes continued fractions guaranteed to work: peaks are spaced Q/r apart and are narrower than the 1/(2r^2) window Legendre's theorem needs.", "Text"],
+
+Cell["Honest scope: this notebook is a classical state-vector simulation. Memory and time grow as 2^(m+n), so it is capped by $ShorMaxQubits (24 by default; above that the counting register is shortened, which lowers the success probability per shot). On a quantum computer the same circuit needs about 3 log2 N qubits and polynomially many gates.", "Text"]
+},
+WindowSize->{1288.5, 1005.},
+WindowMargins->{{Automatic, -5.25}, {Automatic, 0}},
+Magnification:>0.9 Inherited,
+FrontEndVersion->"13.1 for Microsoft Windows (64-bit) (August 22, 2022)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"f838db5e-b858-4ecf-806e-c8796ab34d8a"
+]
+(* End of Notebook Content *)
